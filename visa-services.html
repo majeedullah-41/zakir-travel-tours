@@ -55,6 +55,7 @@
                         },
                         gold: {
                             DEFAULT: '#D4AF37',
+                            dark: '#A16207',
                             light: '#FDE68A',
                             soft: '#FEF3C7'
                         }
@@ -74,281 +75,136 @@
         }
     </script>
 
-    <style>
-        .executive-mesh-bg {
-            background-color: #05162E;
-            background-image:
-                radial-gradient(at 15% 20%, rgba(13, 138, 158, 0.35) 0px, transparent 50%),
-                radial-gradient(at 85% 15%, rgba(212, 175, 55, 0.16) 0px, transparent 45%),
-                radial-gradient(at 50% 90%, rgba(22, 67, 126, 0.5) 0px, transparent 55%);
-        }
-
-        .subtle-grid-pattern {
-            background-image: linear-gradient(to right, rgba(11, 45, 91, 0.035) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(11, 45, 91, 0.035) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-
-        .islamic-bg {
-            background-color: #f4fafe;
-            background-image: radial-gradient(#0D8A9E 0.55px, transparent 0.55px), radial-gradient(#0B2D5B 0.55px, #f4fafe 0.55px);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
-        }
-
-        /* Ambient Floating Aurora Orbs */
-        @keyframes auroraDrift {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            33% { transform: translate3d(30px, -25px, 0) scale(1.08); }
-            66% { transform: translate3d(-20px, 20px, 0) scale(0.95); }
-        }
-        .aurora-orb-1 {
-            animation: auroraDrift 14s ease-in-out infinite;
-        }
-        .aurora-orb-2 {
-            animation: auroraDrift 18s ease-in-out infinite reverse;
-        }
-
-        /* Cinematic Ken Burns Photo Zoom */
-        @keyframes kenBurnsSlow {
-            0% { transform: scale(1) translate(0, 0); }
-            50% { transform: scale(1.09) translate(-1%, -1%); }
-            100% { transform: scale(1) translate(0, 0); }
-        }
-        .ken-burns {
-            animation: kenBurnsSlow 22s ease-in-out infinite;
-        }
-
-        /* Flowing Gradient Headline Text */
-        @keyframes textGradientFlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .animated-gradient-text {
-            background-size: 220% auto;
-            animation: textGradientFlow 6s ease infinite;
-        }
-
-        /* Glossy Button Shimmer Sweep */
-        @keyframes shimmerSweep {
-            0% { transform: translateX(-120%) skewX(-20deg); }
-            100% { transform: translateX(220%) skewX(-20deg); }
-        }
-        .btn-shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-shimmer::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 45%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-            transform: translateX(-120%) skewX(-20deg);
-            animation: shimmerSweep 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-            pointer-events: none;
-        }
-
-        @keyframes radarPulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-            70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-        .pulse-emerald-ring {
-            animation: radarPulse 2.2s infinite;
-        }
-
-        /* Continuous Smooth Airline Marquee */
-        @keyframes airlineScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .airline-marquee-track {
-            display: flex;
-            width: max-content;
-            animation: airlineScroll 32s linear infinite;
-        }
-        .airline-marquee-track:hover {
-            animation-play-state: paused;
-        }
-
-        .card-hover-lift {
-            position: relative;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
-            will-change: transform, box-shadow;
-        }
-        .card-hover-lift::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(13, 138, 158, 0.08), transparent 40%);
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
-        }
-        .card-hover-lift:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 28px 55px -12px rgba(11, 45, 91, 0.16), 0 0 24px -4px rgba(13, 138, 158, 0.12);
-        }
-        .card-hover-lift:hover::before {
-            opacity: 1;
-        }
-
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: var(--reveal-delay, 0ms);
-        }
-        .reveal-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #0D8A9E;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #0B2D5B;
-        }
-    </style>
+    <link rel="stylesheet" href="./css/design-system.css">
 </head>
 <body data-page="visas" class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-teal selection:text-white">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="scrollProgressBar" aria-hidden="true"></div>
 
     <!-- Main Corporate Navigation Header -->
     <header class="sticky top-0 z-40 bg-gradient-to-r from-white via-[#F8FBFF] to-[#EEF5FC] backdrop-blur-xl shadow-[0_6px_24px_rgb(11,45,91,0.07)] border-b border-slate-200/80 py-1.5 sm:py-2">
         <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
             <!-- Left Brand Identity Block -->
-            <a href="index.html" class="flex items-center gap-3 group focus:outline-none shrink-0">
+            <a href="index.html" class="flex items-center gap-3 group shrink-0 rounded-xl">
                 <!-- Official Zakir Travel & Tours Z Emblem -->
                 <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(9,59,132,0.18)] border border-slate-200/90 group-hover:scale-[1.03] transition-transform duration-300">
                     <img src="./assets/logo-mark.png" alt="Zakir Travel & Tours Logo" class="w-full h-full object-contain">
                 </div>
 
                 <!-- Vertical Divider Bar -->
-                <div class="h-9 sm:h-10 w-[1.5px] bg-slate-300/90 rounded-full"></div>
+                <div class="h-9 sm:h-10 w-[1.5px] bg-slate-300/90 rounded-full" aria-hidden="true"></div>
 
                 <!-- Stacked Brand Text: ZAKIR / Travel & Tours / YOUR JOURNEY OUR PRIORITY -->
                 <div class="flex flex-col justify-center">
                     <span id="headerAgencyNameMain" class="text-xl sm:text-[25px] font-black tracking-tight text-[#072B60] leading-[0.95]">ZAKIR</span>
                     <span id="headerAgencyNameSub" class="text-xs sm:text-[15px] font-semibold tracking-tight text-[#1259B8] leading-tight mt-0.5">Travel &amp; Tours</span>
-                    <span id="headerTaglinePrimary" class="text-[7.5px] sm:text-[8.5px] tracking-[0.14em] text-slate-600 font-bold uppercase mt-0.5">YOUR JOURNEY OUR PRIORITY</span>
+                    <span id="headerTaglinePrimary" class="text-[9.5px] sm:text-[10px] tracking-[0.1em] text-slate-600 font-bold uppercase mt-0.5">YOUR JOURNEY OUR PRIORITY</span>
                 </div>
             </a>
 
             <!-- Right Unified Pill Dock Container (Desktop) -->
             <div class="hidden lg:flex items-center gap-2 bg-white/95 rounded-full p-1.5 shadow-[0_6px_24px_-4px_rgba(11,45,91,0.12)] border border-slate-200/90">
                 <!-- Inner Soft-Tinted Navigation Capsule -->
-                <nav class="flex items-center bg-[#F1F5FA] rounded-full p-1 border border-slate-200/70">
+                <nav aria-label="Primary navigation" class="flex items-center bg-[#F1F5FA] rounded-full p-1 border border-slate-200/70">
                     <!-- 1. Home -->
-                    <a href="index.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group">
-                        <svg class="w-4 h-4 mb-0.5 fill-current group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24">
+                    <a href="index.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group rounded-2xl">
+                        <svg aria-hidden="true" class="w-4 h-4 mb-0.5 fill-current group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24">
                             <path d="M12 3.1L2.2 11.4c-.3.3-.1.8.3.8h2.5v7.8c0 .6.4 1 1 1h4.5v-5.5h3V21H18c.6 0 1-.4 1-1v-7.8h2.5c.4 0 .6-.5.3-.8L12 3.1z"/>
                         </svg>
-                        <span class="text-[10.5px] xl:text-[11px] font-bold leading-[1.1] text-center">Home</span>
+                        <span class="text-[11px] font-bold leading-[1.1] text-center">Home</span>
                     </a>
 
-                    <div class="h-7 w-[1px] bg-slate-300/80"></div>
+                    <div class="h-7 w-[1px] bg-slate-300/80" aria-hidden="true"></div>
 
                     <!-- 2. Umrah Packages -->
-                    <a href="umrah-packages.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group">
-                        <svg class="w-4 h-4 mb-0.5 stroke-current group-hover:-translate-y-0.5 transition-transform" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
+                    <a href="umrah-packages.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group rounded-2xl">
+                        <svg aria-hidden="true" class="w-4 h-4 mb-0.5 stroke-current group-hover:-translate-y-0.5 transition-transform" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
                             <rect x="4" y="7" width="16" height="13" rx="2.5" />
                             <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
                             <line x1="9" y1="7" x2="9" y2="20" />
                             <line x1="15" y1="7" x2="15" y2="20" />
                         </svg>
-                        <span class="text-[10.5px] xl:text-[11px] font-bold leading-[1.1] text-center">Umrah<br>Packages</span>
+                        <span class="text-[11px] font-bold leading-[1.1] text-center">Umrah<br>Packages</span>
                     </a>
 
-                    <div class="h-7 w-[1px] bg-slate-300/80"></div>
+                    <div class="h-7 w-[1px] bg-slate-300/80" aria-hidden="true"></div>
 
-                    <!-- 3. Visas & Tickets (Active Solid Blue Pill) -->
-                    <a href="visa-services.html" class="flex flex-col items-center justify-center px-4 xl:px-5 py-1.5 rounded-[18px] bg-gradient-to-b from-[#0E56B5] to-[#083574] text-white shadow-[0_4px_12px_-2px_rgba(14,86,181,0.45)] transition-all">
-                        <svg class="w-4 h-4 mb-0.5 stroke-current" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
+                    <!-- 3. Visas & Tickets -->
+                    <a href="visa-services.html" aria-current="page" class="flex flex-col items-center justify-center px-4 xl:px-5 py-1.5 rounded-[18px] bg-gradient-to-b from-[#0E56B5] to-[#083574] text-white shadow-[0_4px_12px_-2px_rgba(14,86,181,0.45)] transition-all">
+                        <svg aria-hidden="true" class="w-4 h-4 mb-0.5 stroke-current" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
                             <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z" />
                             <line x1="9" y1="10" x2="15" y2="10" />
                             <line x1="9" y1="14" x2="13" y2="14" />
                         </svg>
-                        <span class="text-[10.5px] xl:text-[11px] font-extrabold leading-[1.1] text-center">Visas &amp;<br>Tickets</span>
+                        <span class="text-[11px] font-extrabold leading-[1.1] text-center">Visas &amp;<br>Tickets</span>
                     </a>
 
-                    <div class="h-7 w-[1px] bg-slate-300/80"></div>
+                    <div class="h-7 w-[1px] bg-slate-300/80" aria-hidden="true"></div>
 
                     <!-- 4. Work Permit -->
-                    <a href="work-permit.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group">
-                        <svg class="w-4 h-4 mb-0.5 stroke-current group-hover:-translate-y-0.5 transition-transform" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
+                    <a href="work-permit.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group rounded-2xl">
+                        <svg aria-hidden="true" class="w-4 h-4 mb-0.5 stroke-current group-hover:-translate-y-0.5 transition-transform" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
                             <path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
-                        <span class="text-[10.5px] xl:text-[11px] font-bold leading-[1.1] text-center">Work<br>Permit</span>
+                        <span class="text-[11px] font-bold leading-[1.1] text-center">Work<br>Permit</span>
                     </a>
 
-                    <div class="h-7 w-[1px] bg-slate-300/80"></div>
+                    <div class="h-7 w-[1px] bg-slate-300/80" aria-hidden="true"></div>
 
                     <!-- 5. About & Contact -->
-                    <a href="contact.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group">
-                        <svg class="w-4 h-4 mb-0.5 stroke-current group-hover:-translate-y-0.5 transition-transform" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
+                    <a href="contact.html" class="flex flex-col items-center justify-center px-3 xl:px-4 py-1 text-[#0B2D5B] hover:text-[#0E56B5] transition-all group rounded-2xl">
+                        <svg aria-hidden="true" class="w-4 h-4 mb-0.5 stroke-current group-hover:-translate-y-0.5 transition-transform" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
                             <rect x="3" y="5" width="18" height="14" rx="2" />
                             <path d="M3 7l9 6 9-6" />
                         </svg>
-                        <span class="text-[10.5px] xl:text-[11px] font-bold leading-[1.1] text-center">About &amp;<br>Contact</span>
+                        <span class="text-[11px] font-bold leading-[1.1] text-center">About &amp;<br>Contact</span>
                     </a>
                 </nav>
 
                 <!-- Action Pill 1: Direct WhatsApp Desk (Solid Navy Pill) -->
                 <a id="navWhatsAppBtn" href="https://wa.me/923490558345?text=Assalam-o-Alaikum%20Zakir%20Travel%20%26%20Tours!%20I%20would%20like%20to%20inquire%20about%20visa%20and%20ticket%20services." target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3.5 xl:px-4 py-1.5 rounded-full bg-gradient-to-r from-[#08346B] to-[#0E4C9A] hover:from-[#062752] hover:to-[#08346B] text-white shadow-[0_6px_16px_-3px_rgba(8,52,107,0.5)] transition-all group">
                     <span class="w-6 h-6 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-sm shrink-0">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
                     </span>
-                    <span class="text-[10.5px] xl:text-[11px] font-extrabold leading-[1.1] text-left whitespace-nowrap">Direct<br>WhatsApp Desk</span>
-                    <i class="fa-solid fa-chevron-right text-[9px] text-white/85 group-hover:translate-x-0.5 transition-transform ml-0.5"></i>
+                    <span class="text-[11px] font-extrabold leading-[1.1] text-left whitespace-nowrap">Direct<br>WhatsApp Desk</span>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-white/85 group-hover:translate-x-0.5 transition-transform ml-0.5" aria-hidden="true"></i>
                 </a>
 
-                <!-- Action Pill 2: Admin Portal (Soft Circular/Capsule Pill) -->
-                <button type="button" onclick="openAdminPortalDrawer()" class="flex flex-col items-center justify-center w-12 h-11 rounded-full bg-[#F1F5FA] hover:bg-slate-200/80 text-[#0B2D5B] border border-slate-200/80 transition-all group shrink-0" title="Admin Portal">
-                    <svg class="w-3.5 h-3.5 mb-0.5 stroke-current text-[#0B2D5B] group-hover:scale-110 transition-transform" fill="none" stroke-width="1.9" viewBox="0 0 24 24">
+                <!-- Action Pill 2: Admin Portal -->
+                <button type="button" onclick="openAdminPortalDrawer()" class="flex flex-col items-center justify-center px-3 h-11 rounded-full bg-[#F1F5FA] hover:bg-slate-200/80 text-[#0B2D5B] border border-slate-200/80 transition-all group shrink-0" title="Admin Portal" aria-label="Open Admin Portal">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5 mb-0.5 stroke-current text-[#0B2D5B] group-hover:scale-110 transition-transform" fill="none" stroke-width="1.9" viewBox="0 0 24 24">
                         <circle cx="12" cy="8" r="4" />
                         <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
                     </svg>
-                    <span class="text-[8.5px] font-bold leading-[1.05] text-center">Admin<br>Portal</span>
+                    <span class="text-[10px] font-bold leading-[1.05] text-center">Admin<br>Portal</span>
                 </button>
             </div>
 
             <!-- Mobile Menu Button -->
-            <button id="mobileMenuBtn" class="lg:hidden text-navy p-2 rounded-xl bg-white shadow-sm border border-slate-200 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
-                <i class="fa-solid fa-bars text-xl"></i>
+            <button id="mobileMenuBtn" type="button" class="lg:hidden text-navy min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white shadow-sm border border-slate-200 hover:bg-slate-100" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+                <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
             </button>
         </div>
 
         <!-- Mobile Dropdown Navigation -->
         <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 mt-2 space-y-2 shadow-xl">
-            <a href="index.html" class="block py-2 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">Home (Agency Overview)</a>
-            <a href="umrah-packages.html" class="block py-2 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">Umrah Packages</a>
-            <a href="visa-services.html" class="block py-2 px-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-[#0E56B5] to-[#083574] text-sm">Visas &amp; Air Tickets</a>
-            <a href="work-permit.html" class="block py-2 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">Europe Work Permits</a>
-            <a href="contact.html" class="block py-2 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">About Us &amp; Contact</a>
-            <button type="button" onclick="openAdminPortalDrawer()" class="w-full text-left py-2 px-3.5 rounded-xl font-bold text-navy hover:bg-slate-100 flex items-center gap-2 text-sm">
-                <i class="fa-regular fa-user"></i> Admin Portal
+            <a href="index.html" class="block py-2.5 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">Home (Agency Overview)</a>
+            <a href="umrah-packages.html" class="block py-2.5 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">Umrah Packages</a>
+            <a href="visa-services.html" aria-current="page" class="block py-2.5 px-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-[#0E56B5] to-[#083574] text-sm">Visas &amp; Air Tickets</a>
+            <a href="work-permit.html" class="block py-2.5 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">Europe Work Permits</a>
+            <a href="contact.html" class="block py-2.5 px-3.5 rounded-xl font-semibold text-navy hover:bg-slate-50 text-sm">About Us &amp; Contact</a>
+            <button type="button" onclick="openAdminPortalDrawer()" class="w-full text-left py-2.5 px-3.5 rounded-xl font-bold text-navy hover:bg-slate-100 flex items-center gap-2 text-sm">
+                <i class="fa-regular fa-user" aria-hidden="true"></i> Admin Portal
             </button>
             <div class="pt-1.5">
-                <a id="mobileWhatsAppBtn" href="https://wa.me/923490558345" target="_blank" rel="noopener noreferrer" class="w-full bg-[#08346B] text-white font-bold py-2.5 rounded-full flex justify-center items-center gap-2 text-sm">
-                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> <span id="mobileWhatsAppBtnText">Direct WhatsApp Desk</span>
+                <a id="mobileWhatsAppBtn" href="https://wa.me/923490558345" target="_blank" rel="noopener noreferrer" class="w-full bg-[#08346B] text-white font-bold py-3 rounded-full flex justify-center items-center gap-2 text-sm">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base" aria-hidden="true"></i> <span id="mobileWhatsAppBtnText">Direct WhatsApp Desk</span>
                 </a>
             </div>
         </div>
     </header>
+
+    <main id="main-content">
 
     <!-- Page Hero Banner: Executive Mesh Background with Ambient Floating Orbs & Ken Burns Motion -->
     <section class="relative overflow-hidden executive-mesh-bg text-white pt-14 pb-16 lg:py-20 border-b border-white/10">
@@ -362,7 +218,7 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-sky-100 shadow-sm mb-4">
-                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-400" aria-hidden="true"></span>
                 <i class="fa-solid fa-passport text-amber-300"></i>
                 <span id="visaHeroBadge">Fast Processing &amp; Embassy File Preparation • Swat Head Office</span>
             </div>
@@ -410,11 +266,11 @@
     </section>
 
     <!-- Visa Services Grid (Real-Time Bound to visa_services Collection) -->
-    <section id="visa-destinations" class="py-16 lg:py-24 bg-slate-50 subtle-grid-pattern relative">
+    <section id="visa-destinations" class="py-16 lg:py-24 bg-slate-50 subtle-grid-pattern relative scroll-mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-teal">Fast E-Visa &amp; Embassy Visas</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-dark">Fast E-Visa &amp; Embassy Visas</span>
                     <h2 id="visaDestinationsHeading" class="text-3xl sm:text-4xl font-black text-navy mt-1">Top Visa Destinations &amp; Fees</h2>
                 </div>
                 <p id="visaDestinationsNote" class="text-xs sm:text-sm text-slate-600 max-w-md">
@@ -429,12 +285,12 @@
     </section>
 
     <!-- Flights Ticketing & Instant Fares Section -->
-    <section id="flights-section" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+    <section id="flights-section" class="py-16 lg:py-24 bg-white border-t border-slate-100 scroll-mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 
                 <div class="lg:col-span-5 space-y-4">
-                    <span id="visaFlightEyebrow" class="bg-teal-accent text-teal text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                    <span id="visaFlightEyebrow" class="bg-teal-accent text-teal-dark text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
                         Guaranteed Best Fares
                     </span>
                     <h2 id="visaFlightHeading" class="text-3xl sm:text-4xl font-black text-navy leading-tight">
@@ -471,7 +327,7 @@
                     <div class="bg-slate-50 border-2 border-teal/20 rounded-3xl p-6 sm:p-8 shadow-xl">
                         <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-teal">Direct Booking Desk</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-teal-dark">Direct Booking Desk</span>
                                 <h3 class="text-xl font-black text-navy">Check Flight Availability & Fares</h3>
                             </div>
                             <span class="bg-emerald-100 text-emerald-700 text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5">
@@ -482,36 +338,36 @@
                         <form onsubmit="handleStandaloneFlightSubmit(event)" class="space-y-4">
                             <div class="grid sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Departure City</label>
-                                    <input type="text" id="flightFrom" value="Islamabad (ISB)" placeholder="e.g. Islamabad" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus:border-teal">
+                                    <label for="flightFrom" class="block text-xs font-bold uppercase text-slate-700 mb-1">Departure City</label>
+                                    <input type="text" id="flightFrom" value="Islamabad (ISB)" placeholder="e.g. Islamabad" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Destination City</label>
-                                    <input type="text" id="flightTo" placeholder="e.g. Your destination city" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus:border-teal">
+                                    <label for="flightTo" class="block text-xs font-bold uppercase text-slate-700 mb-1">Destination City</label>
+                                    <input type="text" id="flightTo" placeholder="e.g. Your destination city" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                                 </div>
                             </div>
 
                             <div class="grid sm:grid-cols-3 gap-4" id="flightDatesGrid">
                                 <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Trip Type</label>
-                                    <select id="flightType" onchange="toggleFlightReturnDate()" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus:border-teal">
+                                    <label for="flightType" class="block text-xs font-bold uppercase text-slate-700 mb-1">Trip Type</label>
+                                    <select id="flightType" onchange="toggleFlightReturnDate()" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                                         <option value="Round Trip">Round Trip</option>
                                         <option value="One Way">One Way</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Departure Date</label>
-                                    <input type="date" id="flightDate" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus:border-teal">
+                                    <label for="flightDate" class="block text-xs font-bold uppercase text-slate-700 mb-1">Departure Date</label>
+                                    <input type="date" id="flightDate" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                                 </div>
                                 <div id="flightReturnBox">
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Return Date</label>
-                                    <input type="date" id="flightReturnDate" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus:border-teal">
+                                    <label for="flightReturnDate" class="block text-xs font-bold uppercase text-slate-700 mb-1">Return Date</label>
+                                    <input type="date" id="flightReturnDate" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Your Name & WhatsApp Number</label>
-                                <input type="text" id="clientPhone" required placeholder="e.g. Your name - 03XX XXXXXXX" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-teal">
+                                <label for="clientPhone" class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Name & WhatsApp Number</label>
+                                <input type="text" id="clientPhone" required placeholder="e.g. Your name - 03XX XXXXXXX" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                             </div>
 
                             <button type="submit" class="w-full bg-gradient-to-r from-navy to-teal hover:from-navy-dark hover:to-teal-dark text-white font-extrabold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
@@ -526,7 +382,13 @@
 
             <!-- Partner Airlines Logo Strip -->
             <div class="mt-16 pt-8 border-t border-slate-100 text-center">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Partner &amp; Ticketed Airlines</span>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-600">Partner &amp; Ticketed Airlines</span>
+                    <button id="marqueeToggleBtn" type="button" aria-pressed="false" aria-label="Pause scrolling airline logos" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-1 rounded-full transition-colors">
+                        <i class="fa-solid fa-pause text-[10px]" aria-hidden="true"></i>
+                        <span>Pause</span>
+                    </button>
+                </div>
                 <div class="relative w-full overflow-hidden mt-6 py-2">
                     <!-- Edge Glow Fades -->
                     <div class="absolute left-0 inset-y-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
@@ -544,7 +406,7 @@
     <section id="process-section" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-teal">How It Works</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-dark">How It Works</span>
             </div>
             <div class="grid sm:grid-cols-3 gap-6">
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 text-center card-hover-lift">
@@ -569,8 +431,10 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Executive Corporate Footer -->
-    <footer class="bg-navy-dark text-slate-400 pt-16 pb-12 border-t border-white/10 text-sm executive-mesh-bg relative">
+    <footer class="bg-navy-dark executive-mesh-bg text-slate-300 pt-16 pb-20 sm:pb-12 border-t border-white/10 text-sm relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-white/10">
                 <!-- Col 1: Brand Identity & Direct Management Contact -->
@@ -581,7 +445,7 @@
                         </div>
                         <div>
                             <span id="footerAgencyName" class="font-extrabold text-white text-lg block leading-none">Zakir Travel & Tours</span>
-                            <span id="footerTaglinePrimary" class="text-[11px] uppercase tracking-widest text-teal-light font-semibold">Your Journey Our Priority</span>
+                            <span id="footerTaglinePrimary" class="text-[11px] uppercase tracking-widest text-teal-dark-light font-semibold">Your Journey Our Priority</span>
                         </div>
                     </div>
                     <p id="footerDescription" class="text-xs text-slate-400 leading-relaxed max-w-sm">
@@ -652,44 +516,44 @@
     </a>
 
     <!-- Interactive Booking / Inquiry Modal -->
-    <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-navy-dark/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative animate-fadeIn">
-            <button type="button" onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+    <div id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden bg-navy-dark/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative modal-panel">
+            <button type="button" onclick="closeBookingModal()" aria-label="Close booking modal" class="absolute top-5 right-5 min-w-[40px] min-h-[40px] w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="flex items-center gap-2 text-teal font-bold text-xs uppercase tracking-wider mb-1">
+            <div class="flex items-center gap-2 text-teal-dark font-bold text-xs uppercase tracking-wider mb-1">
                 <i class="fa-solid fa-paper-plane"></i> Direct Booking Desk
             </div>
             <h3 id="modalTitle" class="text-2xl font-black text-navy mb-2">Book Your Package</h3>
-            <p class="text-xs text-slate-500 mb-5">Fill in your details below and connect directly with our consultant on WhatsApp for immediate confirmation.</p>
+            <p class="text-xs text-slate-600 mb-5">Fill in your details below and connect directly with our consultant on WhatsApp for immediate confirmation.</p>
 
             <form onsubmit="submitModalInquiry(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Selected Service</label>
+                    <label for="modalServiceInput" class="block text-xs font-bold uppercase text-slate-700 mb-1">Selected Service</label>
                     <input type="text" id="modalServiceInput" readonly class="w-full bg-teal-accent/60 border border-teal/30 rounded-xl px-3.5 py-2.5 text-sm font-bold text-navy">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Your Full Name</label>
-                    <input type="text" id="modalUserName" required placeholder="Enter your full name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal">
+                    <label for="modalUserName" class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Full Name</label>
+                    <input type="text" id="modalUserName" required placeholder="Enter your full name" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone / WhatsApp Number</label>
-                    <input type="tel" id="modalUserPhone" required placeholder="03XX XXXXXXX" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal">
+                    <label for="modalUserPhone" class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone / WhatsApp Number</label>
+                    <input type="tel" id="modalUserPhone" required placeholder="03XX XXXXXXX" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Assigned Consultant</label>
-                    <select id="modalAgentPhone" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-teal">
+                    <label for="modalAgentPhone" class="block text-xs font-bold uppercase text-slate-700 mb-1">Assigned Consultant</label>
+                    <select id="modalAgentPhone" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal">
                         <option value="923490558345">Inam Khan (Manager) - +92 349 0558345</option>
                         <option value="923434159182">Sadiq Ullah - +92 343 4159182</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Additional Notes (Optional)</label>
-                    <textarea id="modalUserNotes" rows="2" placeholder="Number of passports, preferred travel dates, etc." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal"></textarea>
+                    <label for="modalUserNotes" class="block text-xs font-bold uppercase text-slate-700 mb-1">Additional Notes (Optional)</label>
+                    <textarea id="modalUserNotes" rows="2" placeholder="Number of passports, preferred travel dates, etc." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:border-teal"></textarea>
                 </div>
 
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
                     <i class="fa-brands fa-whatsapp text-xl"></i>
                     <span>Send Inquiry via WhatsApp</span>
                 </button>
@@ -702,55 +566,9 @@
         <div id="adminPortalMount"></div>
     </div>
 
-    <!-- Mobile Menu Toggle & Interactive Card Spotlight Script -->
-    <script>
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-        }
-
-        // Scroll-Triggered Reveal Animations & Interactive Card Spotlight
-        document.addEventListener('DOMContentLoaded', () => {
-            const targets = document.querySelectorAll(
-                'section .card-hover-lift, #visa-destinations > div, #flights-section .grid > div, #process-section .grid > div'
-            );
-            targets.forEach((el, idx) => {
-                el.classList.add('reveal-on-scroll');
-                el.style.setProperty('--reveal-delay', `${(idx % 4) * 80}ms`);
-            });
-
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add('is-visible');
-                                observer.unobserve(entry.target);
-                            }
-                        });
-                    },
-                    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-                );
-                targets.forEach((el) => observer.observe(el));
-            } else {
-                targets.forEach((el) => el.classList.add('is-visible'));
-            }
-
-            document.querySelectorAll('.card-hover-lift').forEach((card) => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-                });
-            });
-        });
-    </script>
-
     <!-- Full-Stack Real-Time Homepage & Admin Portal Scripts -->
 
+    <script defer src="./js/ui-enhancements.js"></script>
     <script defer src="./js/local-db.js"></script>
     <script defer src="./js/api-db.js"></script>
     <script defer src="./js/homepage-live.js"></script>

@@ -1179,16 +1179,16 @@
                                 <i class="fa-solid ${deal.isPrimary ? "fa-crown text-amber-300" : "fa-bolt text-teal"}"></i>
                                 ${escapeHtmlAttr(deal.badgeTag || (deal.isPrimary ? "Primary Spotlight Deal" : "Limited Time Offer"))}
                             </span>
-                            <span class="font-script text-xl sm:text-3xl text-teal">${escapeHtmlAttr(deal.monthLabel || "January")}</span>
+                            <span class="font-script text-xl sm:text-3xl text-teal-dark">${escapeHtmlAttr(deal.monthLabel || "January")}</span>
                             <h3 class="text-base sm:text-2xl font-black tracking-tight uppercase">
                                 <span class="text-navy">${escapeHtmlAttr(firstWord)}</span>
-                                <span class="text-teal">${escapeHtmlAttr(restWords)}</span>
+                                <span class="text-teal-dark">${escapeHtmlAttr(restWords)}</span>
                             </h3>
                         </div>
                         <div class="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500">
                             <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-navy shadow-sm">
                                 <i class="fa-regular fa-calendar-check text-teal"></i>
-                                Dep: <strong class="text-teal">${escapeHtmlAttr(deal.departureDate || "Jan 26, 2026")}</strong>
+                                Dep: <strong class="text-teal-dark">${escapeHtmlAttr(deal.departureDate || "Jan 26, 2026")}</strong>
                             </span>
                             <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-navy shadow-sm">
                                 <i class="fa-regular fa-clock text-teal"></i>
@@ -1271,7 +1271,7 @@
                                     <i class="fa-solid fa-hotel"></i>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-1 text-[8.5px] sm:text-[11px] font-black uppercase tracking-wider text-teal">
+                                    <div class="flex items-center gap-1 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-teal-dark">
                                         <i class="fa-solid fa-mosque text-[8px] sm:text-[10px] shrink-0"></i>
                                         <span>Madinah Hotel</span>
                                     </div>
@@ -1307,7 +1307,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Departures</div>
-                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal leading-tight mt-0.5">
+                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">
                                         <span>${escapeHtmlAttr(deal.departureDate || "Jan 26, 2026")}</span>
                                         <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(Weekly Batches)</span>
                                     </div>
@@ -1321,7 +1321,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Duration</div>
-                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal leading-tight mt-0.5">${escapeHtmlAttr(
+                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">${escapeHtmlAttr(
                                         deal.duration || "14 Nights"
                                     )}</div>
                                 </div>
@@ -1334,7 +1334,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Return / Schedule</div>
-                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal leading-tight mt-0.5">${escapeHtmlAttr(
+                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">${escapeHtmlAttr(
                                         deal.returnDate || "Feb 09, 2026"
                                     )}</div>
                                 </div>
@@ -1349,37 +1349,37 @@
                                 <span class="text-[9px] sm:text-xs">◆</span>
                             </div>
 
-                            <div class="grid grid-cols-4 gap-1.5 sm:gap-5 mt-3 sm:mt-6 max-w-4xl mx-auto">
-                                <div class="${srvClass(srv.roundTrip)} rounded-xl sm:rounded-2xl p-2 sm:p-5 flex flex-col items-center transition-all duration-300 group">
-                                    <div class="w-8 h-8 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal group-hover:scale-110 text-sm sm:text-2xl mb-1.5 sm:mb-3 transition-all">
-                                        <i class="fa-solid fa-earth-americas"></i>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 mt-4 sm:mt-6 max-w-4xl mx-auto">
+                                <div class="${srvClass(srv.roundTrip)} rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col items-center transition-all duration-300 group">
+                                    <div class="w-9 h-9 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal-dark group-hover:scale-110 text-base sm:text-2xl mb-1.5 sm:mb-3 transition-all">
+                                        <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
                                     </div>
-                                    <h4 class="font-extrabold text-navy text-[10px] sm:text-base leading-tight">Round Trip</h4>
-                                    <p class="text-[8px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 leading-tight">Return Air Ticket</p>
+                                    <h4 class="font-extrabold text-navy text-xs sm:text-base leading-tight">Round Trip</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">Return Air Ticket</p>
                                 </div>
 
-                                <div class="${srvClass(srv.visa)} rounded-xl sm:rounded-2xl p-2 sm:p-5 flex flex-col items-center transition-all duration-300 group">
-                                    <div class="w-8 h-8 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal group-hover:scale-110 text-sm sm:text-2xl mb-1.5 sm:mb-3 transition-all">
-                                        <i class="fa-solid fa-id-card-clip"></i>
+                                <div class="${srvClass(srv.visa)} rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col items-center transition-all duration-300 group">
+                                    <div class="w-9 h-9 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal-dark group-hover:scale-110 text-base sm:text-2xl mb-1.5 sm:mb-3 transition-all">
+                                        <i class="fa-solid fa-id-card-clip" aria-hidden="true"></i>
                                     </div>
-                                    <h4 class="font-extrabold text-navy text-[10px] sm:text-base leading-tight">Umrah Visa</h4>
-                                    <p class="text-[8px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 leading-tight">E-Visa & Insurance</p>
+                                    <h4 class="font-extrabold text-navy text-xs sm:text-base leading-tight">Umrah Visa</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">E-Visa & Insurance</p>
                                 </div>
 
-                                <div class="${srvClass(srv.hotel)} rounded-xl sm:rounded-2xl p-2 sm:p-5 flex flex-col items-center transition-all duration-300 group">
-                                    <div class="w-8 h-8 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal group-hover:scale-110 text-sm sm:text-2xl mb-1.5 sm:mb-3 transition-all">
-                                        <i class="fa-solid fa-hotel"></i>
+                                <div class="${srvClass(srv.hotel)} rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col items-center transition-all duration-300 group">
+                                    <div class="w-9 h-9 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal-dark group-hover:scale-110 text-base sm:text-2xl mb-1.5 sm:mb-3 transition-all">
+                                        <i class="fa-solid fa-hotel" aria-hidden="true"></i>
                                     </div>
-                                    <h4 class="font-extrabold text-navy text-[10px] sm:text-base leading-tight">Hotel Stay</h4>
-                                    <p class="text-[8px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 leading-tight">Makkah & Madinah</p>
+                                    <h4 class="font-extrabold text-navy text-xs sm:text-base leading-tight">Hotel Stay</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">Makkah & Madinah</p>
                                 </div>
 
-                                <div class="${srvClass(srv.transport)} rounded-xl sm:rounded-2xl p-2 sm:p-5 flex flex-col items-center transition-all duration-300 group">
-                                    <div class="w-8 h-8 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal group-hover:scale-110 text-sm sm:text-2xl mb-1.5 sm:mb-3 transition-all">
-                                        <i class="fa-solid fa-bus-simple"></i>
+                                <div class="${srvClass(srv.transport)} rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col items-center transition-all duration-300 group">
+                                    <div class="w-9 h-9 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal-dark group-hover:scale-110 text-base sm:text-2xl mb-1.5 sm:mb-3 transition-all">
+                                        <i class="fa-solid fa-bus-simple" aria-hidden="true"></i>
                                     </div>
-                                    <h4 class="font-extrabold text-navy text-[10px] sm:text-base leading-tight">Transport</h4>
-                                    <p class="text-[8px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 leading-tight">Luxury AC Transport</p>
+                                    <h4 class="font-extrabold text-navy text-xs sm:text-base leading-tight">Transport</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">Luxury AC Transport</p>
                                 </div>
                             </div>
 
@@ -1480,7 +1480,7 @@
                     <div class="flex-1 flex flex-col">
                         <!-- Top Meta Row: Badge & Duration (Never wraps awkwardly) -->
                         <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
-                            <span class="bg-teal-accent text-teal text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full whitespace-nowrap">
+                            <span class="bg-teal-accent text-teal-dark text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full whitespace-nowrap">
                                 ${escapeHtmlAttr(pkg.badgeText || "Umrah Deal")}
                             </span>
                             <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap flex items-center gap-1">
@@ -1497,14 +1497,14 @@
                         <!-- Structured Price & Room Tier Box (Self-adjusting, never splits PKR and amount) -->
                         <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 mb-4">
                             <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Starting From</span>
-                                <span class="text-[10px] font-bold text-teal bg-teal-accent/70 px-2 py-0.5 rounded-md whitespace-nowrap">Per Person</span>
+                                <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-600">Starting From</span>
+                                <span class="text-[10.5px] font-bold text-teal-dark bg-teal-accent/70 px-2 py-0.5 rounded-md whitespace-nowrap">Per Person</span>
                             </div>
-                            <div class="text-2xl font-black text-teal tracking-tight leading-none my-1 whitespace-nowrap">
+                            <div class="text-2xl font-black text-teal-dark tracking-tight leading-none my-1 whitespace-nowrap tabular-nums">
                                 PKR ${formatPKR(pkg.price)}
                             </div>
                             <div class="mt-2.5 pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                                <span class="text-[10.5px] font-bold uppercase tracking-wide text-slate-400 shrink-0">Room Type</span>
+                                <span class="text-[10.5px] font-bold uppercase tracking-wide text-slate-600 shrink-0">Room Type</span>
                                 <span class="text-[11px] font-extrabold text-navy bg-white px-2.5 py-1 rounded-lg border border-slate-200 text-right leading-tight break-words">
                                     ${escapeHtmlAttr(pkg.roomType)}
                                 </span>
@@ -1544,7 +1544,7 @@
 
                             <!-- Madinah Hotel Box (Auto-adjusts height cleanly when text is long) -->
                             <div class="bg-[#F0FAFC] border border-teal/25 rounded-xl p-2.5">
-                                <div class="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-teal mb-0.5">
+                                <div class="flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-teal-dark mb-0.5">
                                     <i class="fa-solid fa-mosque text-teal text-[11px] shrink-0"></i>
                                     <span>Madinah Hotel</span>
                                 </div>
@@ -1635,18 +1635,18 @@
                                 </div>
                                 <div>
                                     <h4 class="font-extrabold text-navy text-base">${escapeHtmlAttr(v.countryName)}</h4>
-                                    <span class="inline-block bg-slate-100 text-teal font-bold text-[11px] px-2.5 py-0.5 rounded-md mt-0.5">${escapeHtmlAttr(v.visaType)}</span>
+                                    <span class="inline-block bg-slate-100 text-teal-dark font-bold text-[11px] px-2.5 py-0.5 rounded-md mt-0.5">${escapeHtmlAttr(v.visaType)}</span>
                                 </div>
                             </div>
                             <div class="text-right">
-                                <span class="text-[10px] font-bold uppercase text-slate-400 block">From</span>
-                                <span class="text-base font-black text-navy">PKR ${formatPKR(v.pricePKR)}</span>
+                                <span class="text-[10.5px] font-bold uppercase text-slate-600 block">From</span>
+                                <span class="text-base font-black text-navy tabular-nums">PKR ${formatPKR(v.pricePKR)}</span>
                             </div>
                         </div>
 
                         <div class="mt-3.5 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
                             <div class="flex items-center justify-between">
-                                <span class="text-slate-400 font-semibold"><i class="fa-regular fa-clock text-teal mr-1"></i>Processing:</span>
+                                <span class="text-slate-600 font-semibold"><i class="fa-regular fa-clock text-teal-dark mr-1" aria-hidden="true"></i>Processing:</span>
                                 <span class="font-bold text-navy">${escapeHtmlAttr(v.processingTime)}</span>
                             </div>
                             <p class="text-[11px] text-slate-500 leading-relaxed pt-1">
@@ -1870,7 +1870,7 @@
                                     <i class="fa-solid fa-file-signature"></i>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <div class="text-[8.5px] sm:text-[11px] font-black uppercase tracking-wider text-teal">Work Permit</div>
+                                    <div class="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-teal-dark">Work Permit</div>
                                     <div class="text-[10.5px] sm:text-sm lg:text-base font-extrabold text-navy leading-snug break-words mt-0.5">${escapeHtmlAttr(prog.permitTypeLong || "Voivodeship Type-A Permit")}</div>
                                 </div>
                             </div>
@@ -1891,21 +1891,21 @@
                                 <div class="w-7 h-7 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-navy/10 text-navy flex items-center justify-center text-xs sm:text-2xl shrink-0"><i class="fa-solid fa-hourglass-half"></i></div>
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Processing</div>
-                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal leading-tight mt-0.5">${escapeHtmlAttr(prog.processing || "3–6 Months")} <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(${escapeHtmlAttr(prog.processingNote || "Approx.")})</span></div>
+                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">${escapeHtmlAttr(prog.processing || "3–6 Months")} <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(${escapeHtmlAttr(prog.processingNote || "Approx.")})</span></div>
                                 </div>
                             </div>
                             <div class="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-1 sm:gap-3.5 px-1 sm:px-2">
                                 <div class="w-7 h-7 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-teal/15 text-teal flex items-center justify-center text-xs sm:text-2xl shrink-0"><i class="fa-solid fa-file-contract"></i></div>
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Contract</div>
-                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal leading-tight mt-0.5">${escapeHtmlAttr(prog.contract || "1–3 Years")} <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(${escapeHtmlAttr(prog.contractNote || "Renewable")})</span></div>
+                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">${escapeHtmlAttr(prog.contract || "1–3 Years")} <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(${escapeHtmlAttr(prog.contractNote || "Renewable")})</span></div>
                                 </div>
                             </div>
                             <div class="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-1 sm:gap-3.5 px-1 sm:px-2">
                                 <div class="w-7 h-7 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-navy/10 text-navy flex items-center justify-center text-xs sm:text-2xl shrink-0"><i class="fa-solid fa-id-card"></i></div>
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Residence Path</div>
-                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal leading-tight mt-0.5">${escapeHtmlAttr(prog.residence || "Karta Pobytu")} <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(${escapeHtmlAttr(prog.residenceNote || "TRC")})</span></div>
+                                    <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">${escapeHtmlAttr(prog.residence || "Karta Pobytu")} <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(${escapeHtmlAttr(prog.residenceNote || "TRC")})</span></div>
                                 </div>
                             </div>
                         </div>
@@ -1917,12 +1917,12 @@
                                 <span class="text-[9px] sm:text-xs">\u25c6</span><span>Our Services</span><span class="text-[9px] sm:text-xs">\u25c6</span>
                             </div>
 
-                            <div class="grid grid-cols-4 gap-1.5 sm:gap-5 mt-3 sm:mt-6 max-w-4xl mx-auto">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 mt-4 sm:mt-6 max-w-4xl mx-auto">
                                 ${programmeServices.map((srv, i) => `
-                                <div class="bg-slate-50 hover:bg-teal-accent/60 border border-slate-200 hover:border-teal/40 hover:-translate-y-1 shadow-sm rounded-xl sm:rounded-2xl p-2 sm:p-5 flex flex-col items-center transition-all duration-300 group">
-                                    <div class="w-8 h-8 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal group-hover:scale-110 text-sm sm:text-2xl mb-1.5 sm:mb-3 transition-all"><i class="fa-solid ${programmeServiceIcons[i % programmeServiceIcons.length]}"></i></div>
-                                    <h4 class="font-extrabold text-navy text-[10px] sm:text-base leading-tight">${escapeHtmlAttr(srv.title)}</h4>
-                                    <p class="text-[8px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 leading-tight">${escapeHtmlAttr(srv.detail)}</p>
+                                <div class="bg-slate-50 hover:bg-teal-accent/60 border border-slate-200 hover:border-teal/40 hover:-translate-y-1 shadow-sm rounded-xl sm:rounded-2xl p-3 sm:p-5 flex flex-col items-center transition-all duration-300 group">
+                                    <div class="w-9 h-9 sm:w-14 sm:h-14 rounded-lg sm:rounded-2xl bg-white shadow-sm flex items-center justify-center text-navy group-hover:text-teal-dark group-hover:scale-110 text-base sm:text-2xl mb-1.5 sm:mb-3 transition-all"><i class="fa-solid ${programmeServiceIcons[i % programmeServiceIcons.length]}" aria-hidden="true"></i></div>
+                                    <h4 class="font-extrabold text-navy text-xs sm:text-base leading-tight">${escapeHtmlAttr(srv.title)}</h4>
+                                    <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">${escapeHtmlAttr(srv.detail)}</p>
                                 </div>`).join("")}
                             </div>` : ""}
 
@@ -1931,7 +1931,7 @@
                                 categories.length
                                     ? `
                             <div class="mt-4 sm:mt-6 flex flex-wrap justify-center gap-1.5 sm:gap-2 max-w-4xl mx-auto">
-                                <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400 w-full mb-0.5">Popular Job Categories</span>
+                                <span class="text-[10.5px] sm:text-xs font-black uppercase tracking-wider text-slate-600 w-full mb-0.5">Popular Job Categories</span>
                                 ${categories.map((c) => `<span class="job-chip"><i class="fa-solid fa-briefcase"></i> ${escapeHtmlAttr(c)}</span>`).join("")}
                             </div>`
                                     : ""
@@ -2072,7 +2072,7 @@
                     <div class="flex items-center gap-3 mt-3">${flagHtmlFor(p, "flag-xl")}<h3 class="text-xl font-black text-navy leading-tight">${escapeHtmlAttr(
                         title
                     )}</h3></div>
-                    <div class="dest-box"><div><span class="dest-label">Permit Type</span><div class="text-base font-black text-teal">${escapeHtmlAttr(
+                    <div class="dest-box"><div><span class="dest-label">Permit Type</span><div class="text-base font-black text-teal-dark">${escapeHtmlAttr(
                         p.permitType || "Work Permit"
                     )}</div></div><span class="dest-pill">${escapeHtmlAttr(p.visaCode || "D-Visa")}</span></div>
                     <dl class="dest-rows">
@@ -2438,11 +2438,13 @@
             btnSwat.className = isIslamabad
                 ? "px-4 py-2 rounded-xl text-slate-600 hover:text-navy hover:bg-white/80 transition-all flex items-center gap-1.5"
                 : "px-4 py-2 rounded-xl bg-navy text-white shadow-sm transition-all flex items-center gap-1.5";
+            btnSwat.setAttribute("aria-pressed", String(!isIslamabad));
         }
         if (btnIsb) {
             btnIsb.className = isIslamabad
                 ? "px-4 py-2 rounded-xl bg-navy text-white shadow-sm transition-all flex items-center gap-1.5"
                 : "px-4 py-2 rounded-xl text-slate-600 hover:text-navy hover:bg-white/80 transition-all flex items-center gap-1.5";
+            btnIsb.setAttribute("aria-pressed", String(isIslamabad));
         }
     };
 
