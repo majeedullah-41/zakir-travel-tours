@@ -454,18 +454,30 @@
         ];
         const FX_CYCLE = ["peel", "spotlight", "magnetic", "ripple"];
         const FX_VALID = new Set(FX_CYCLE);
+        const FX_CLASSES = FX_CYCLE.map((name) => `btn-fx-${name}`);
         const MAGNETIC_IDS = new Set([
             "navWhatsAppBtn",
+            "mobileWhatsAppBtn",
             "floatingWhatsAppBtn",
             "backToTopBtn",
             "mobileMenuBtn",
             "openInMapsBtn"
         ]);
+        const NON_GROUP_PARENTS = new Set([
+            "BODY",
+            "MAIN",
+            "SECTION",
+            "ARTICLE",
+            "HEADER",
+            "FOOTER",
+            "NAV",
+            "FORM",
+            "UL",
+            "OL"
+        ]);
         const CANDIDATE_SELECTOR = "button, [role='button'], a";
         const magState = new WeakMap();
         let activeHoverBtn = null;
-        let cycleIndex = 0;
-        let lastAssignedFx = null;
 
         const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
@@ -510,35 +522,71 @@
             return false;
         }
 
-        function resolveButtonEffect(el) {
+        function resolveSemanticEffect(el) {
+            if (el.dataset.btnFxExplicit === "1" && FX_VALID.has(el.dataset.btnFx)) {
+                return el.dataset.btnFx;
+            }
             const explicit = (el.getAttribute("data-btn-fx") || "").toLowerCase();
             if (FX_VALID.has(explicit)) return explicit;
-            if (el.classList.contains("btn-primary-glow")) return "peel";
-            if (el.classList.contains("btn-glass-dark")) return "spotlight";
-            if (el.id && MAGNETIC_IDS.has(el.id)) return "magnetic";
+
+            const onclick = el.getAttribute("onclick") || "";
+            const href = (el.getAttribute("href") || "").toLowerCase();
+
+            // Magnetic: floating, header chrome & dismiss/utility controls
+            if (
+                (el.id && MAGNETIC_IDS.has(el.id)) ||
+                el.classList.contains("glass-mobile-btn") ||
+                el.classList.contains("toast-close") ||
+                /\bclose[a-z0-9_]*\(/i.test(onclick)
+            ) {
+                return "magnetic";
+            }
+
+            // Spotlight: navigation menus, tabs, switchers & filter bars
             if (
                 el.classList.contains("glass-nav-link") ||
-                el.classList.contains("glass-nav-link--active")
+                el.classList.contains("glass-nav-link--active") ||
+                el.classList.contains("admin-tab-btn") ||
+                el.classList.contains("enquiry-filter-btn") ||
+                el.hasAttribute("data-deal-filter") ||
+                el.hasAttribute("data-wp-prog-filter") ||
+                el.id === "marqueeToggleBtn" ||
+                el.id === "btnMapSwat" ||
+                el.id === "btnMapIslamabad" ||
+                /\bswitchmapbranch\(/i.test(onclick) ||
+                (el.tagName === "A" && Boolean(el.closest("#mobileMenu")))
             ) {
                 return "spotlight";
             }
-            if (el.tagName === "BUTTON") {
-                const effectiveType = (
-                    (typeof el.type === "string" && el.type) ||
-                    el.getAttribute("type") ||
-                    "submit"
-                ).toLowerCase();
-                if (effectiveType === "submit") {
-                    return "ripple";
-                }
+
+            // Airplane Peel: hero CTAs
+            if (
+                el.classList.contains("btn-primary-glow") ||
+                el.classList.contains("btn-glass-dark")
+            ) {
+                return "peel";
             }
-            let fx = FX_CYCLE[cycleIndex % FX_CYCLE.length];
-            cycleIndex++;
-            if (fx === lastAssignedFx) {
-                fx = FX_CYCLE[cycleIndex % FX_CYCLE.length];
-                cycleIndex++;
+
+            // Ripple: transactional booking, inquiry, apply, WhatsApp, call, flyer/poster & actions
+            if (
+                el.hasAttribute("data-book-service") ||
+                el.hasAttribute("data-wp-apply") ||
+                el.hasAttribute("data-open-flyer") ||
+                el.hasAttribute("data-programme-poster") ||
+                el.hasAttribute("data-wa-country") ||
+                el.classList.contains("dest-btn-primary") ||
+                el.classList.contains("dest-btn-wa") ||
+                href.includes("wa.me/") ||
+                href.startsWith("tel:") ||
+                href.startsWith("mailto:") ||
+                /\b(?:openbookingmodal|selectworkpermitcountry|sendcalculatortowhatsapp)\(/i.test(onclick) ||
+                el.tagName === "BUTTON"
+            ) {
+                return "ripple";
             }
-            return fx;
+
+            // Default fallback: Airplane Peel for remaining travel/page exploration links
+            return "peel";
         }
 
         function detectLightSurface(el) {
@@ -559,31 +607,74 @@
             btn.classList.toggle("btn-kinetic--wide", rect.width >= 320 && rect.height > 36);
         }
 
+        function applyButtonEffect(el, fx) {
+            el.classList.remove(...FX_CLASSES);
+            el.classList.add("btn-kinetic", `btn-fx-${fx}`);
+            el.dataset.btnFx = fx;
+            el.dataset.kineticBound = "1";
+            el.classList.toggle("btn-kinetic--light", detectLightSurface(el));
+        }
+
         function tagButton(el) {
             if (!isButtonElement(el)) return false;
             if (el.dataset.kineticBound === "1") return true;
-            const fx = resolveButtonEffect(el);
-            if (
-                !el.classList.contains("glass-nav-link") &&
-                !el.classList.contains("glass-nav-link--active")
-            ) {
-                lastAssignedFx = fx;
+            const explicit = (el.getAttribute("data-btn-fx") || "").toLowerCase();
+            if (FX_VALID.has(explicit)) {
+                el.dataset.btnFxExplicit = "1";
             }
-            el.dataset.kineticBound = "1";
-            el.dataset.btnFx = fx;
-            el.classList.add("btn-kinetic", `btn-fx-${fx}`);
-            el.classList.toggle("btn-kinetic--light", detectLightSurface(el));
+            const fx = resolveSemanticEffect(el);
+            applyButtonEffect(el, fx);
             return true;
+        }
+
+        function unifySiblingGroup(parent) {
+            if (!(parent instanceof Element)) return;
+            if (NON_GROUP_PARENTS.has(parent.tagName)) return;
+            const directBtns = Array.from(parent.children || []).filter((child) =>
+                isButtonElement(child)
+            );
+            if (directBtns.length < 2) return;
+
+            directBtns.forEach(tagButton);
+
+            let groupFx = "peel";
+            const nonExplicit = directBtns.filter((b) => b.dataset.btnFxExplicit !== "1");
+            if (!nonExplicit.length) return;
+
+            if (
+                directBtns.some(
+                    (b) =>
+                        b.classList.contains("btn-primary-glow") ||
+                        b.classList.contains("btn-glass-dark")
+                )
+            ) {
+                groupFx = "peel";
+            } else {
+                const resolved = nonExplicit.map((b) => resolveSemanticEffect(b));
+                if (resolved.includes("spotlight")) groupFx = "spotlight";
+                else if (resolved.includes("ripple")) groupFx = "ripple";
+                else if (resolved.includes("magnetic")) groupFx = "magnetic";
+                else groupFx = "peel";
+            }
+
+            nonExplicit.forEach((btn) => applyButtonEffect(btn, groupFx));
         }
 
         function scanButtons(root) {
             if (!root) return;
+            const touchedParents = new Set();
+            const collect = (el) => {
+                if (tagButton(el) && el.parentElement) {
+                    touchedParents.add(el.parentElement);
+                }
+            };
             if (root instanceof Element && root.matches(CANDIDATE_SELECTOR)) {
-                tagButton(root);
+                collect(root);
             }
             if (typeof root.querySelectorAll === "function") {
-                root.querySelectorAll(CANDIDATE_SELECTOR).forEach(tagButton);
+                root.querySelectorAll(CANDIDATE_SELECTOR).forEach(collect);
             }
+            touchedParents.forEach(unifySiblingGroup);
         }
 
         function getLocalMetrics(btn, rect) {
