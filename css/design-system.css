@@ -1317,7 +1317,8 @@ details > summary::-webkit-details-marker { display: none; }
 ::-webkit-scrollbar-thumb:hover { background: #0B2D5B; }
 
 /* ==========================================================================
-   Kinetic Button Micro-Animations: Ripple, Spotlight, Magnetic & Peel
+   Kinetic Button Micro-Animations (One Distinct Effect Per Button)
+   Effects: .btn-fx-magnetic | .btn-fx-spotlight | .btn-fx-peel | .btn-fx-ripple
    ========================================================================== */
 
 :where(.btn-kinetic:not(.fixed):not(.absolute)) {
@@ -1327,6 +1328,19 @@ details > summary::-webkit-details-marker { display: none; }
 .btn-kinetic {
     overflow: hidden;
     isolation: isolate;
+}
+
+.btn-kinetic:active:not(:disabled) {
+    scale: 0.98;
+}
+
+.btn-kinetic:disabled {
+    translate: none;
+    scale: none;
+}
+
+/* 1. Magnetic ONLY */
+.btn-fx-magnetic {
     translate: var(--btn-mag-x, 0px) var(--btn-mag-y, 0px);
     transition:
         translate 480ms cubic-bezier(0.22, 1.4, 0.36, 1),
@@ -1339,7 +1353,7 @@ details > summary::-webkit-details-marker { display: none; }
     will-change: translate;
 }
 
-.btn-kinetic.is-magnet-active {
+.btn-fx-magnetic.is-magnet-active {
     transition:
         translate 90ms cubic-bezier(0.22, 1, 0.36, 1),
         scale 180ms var(--ease-out),
@@ -1350,17 +1364,8 @@ details > summary::-webkit-details-marker { display: none; }
         opacity var(--dur-fast) ease;
 }
 
-.btn-kinetic:active:not(:disabled) {
-    scale: 0.975;
-}
-
-.btn-kinetic:disabled {
-    translate: none;
-    scale: none;
-}
-
-/* Spotlight (cursor-tracking radial glow) */
-.btn-kinetic::before {
+/* 2. Spotlight ONLY (cursor-tracking radial glow) */
+.btn-fx-spotlight::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -1370,37 +1375,41 @@ details > summary::-webkit-details-marker { display: none; }
     opacity: 0;
     transition: opacity 240ms var(--ease-out);
     background: radial-gradient(
-        150px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(125, 211, 252, 0.14) 38%,
+        155px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(125, 211, 252, 0.16) 38%,
         transparent 72%
     );
 }
 
-.btn-kinetic--light::before,
-.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-kinetic::before {
+.btn-fx-spotlight.btn-kinetic--light::before,
+.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-fx-spotlight::before {
     background: radial-gradient(
-        160px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
-        rgba(13, 138, 158, 0.22) 0%,
-        rgba(21, 178, 203, 0.10) 42%,
+        165px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
+        rgba(13, 138, 158, 0.24) 0%,
+        rgba(21, 178, 203, 0.12) 42%,
         transparent 74%
     );
 }
 
-.btn-kinetic:hover::before,
-.btn-kinetic.is-hovered::before {
+.btn-fx-spotlight:hover::before,
+.btn-fx-spotlight.is-hovered::before {
     opacity: 1;
 }
 
-/* Peel (corner fold reveal; overrides legacy .btn-shimmer sweep) */
-.btn-shimmer.btn-kinetic::after {
-    top: auto;
-    left: auto;
-    transform: none;
+/* 3. Airplane-Shaped Peel ONLY (overrides legacy .btn-shimmer sweep) */
+.btn-shimmer.btn-kinetic:not(.btn-fx-peel)::after {
+    content: none;
     animation: none;
 }
 
-.btn-kinetic::after {
+.btn-shimmer.btn-fx-peel::after {
+    top: auto;
+    left: auto;
+    animation: none;
+}
+
+.btn-fx-peel::before {
     content: "";
     position: absolute;
     right: 0;
@@ -1408,65 +1417,102 @@ details > summary::-webkit-details-marker { display: none; }
     width: 0;
     height: 0;
     pointer-events: none;
-    z-index: 2;
-    border-top-left-radius: 6px;
+    z-index: 1;
+    opacity: 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
     background: linear-gradient(
         315deg,
-        rgba(5, 22, 46, 0.38) 0%,
-        rgba(5, 22, 46, 0.38) 47%,
-        rgba(255, 255, 255, 0.82) 50%,
-        rgba(253, 230, 138, 0.52) 70%,
-        rgba(255, 255, 255, 0.14) 100%
+        rgba(5, 22, 46, 0.90) 0%,
+        rgba(13, 138, 158, 0.92) 47%,
+        rgba(253, 230, 138, 0.96) 50%,
+        rgba(255, 255, 255, 0.72) 55%,
+        rgba(255, 255, 255, 0) 64%
     );
-    box-shadow: -3px -3px 8px rgba(5, 22, 46, 0.26);
-    opacity: 0;
     transition:
-        width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-        height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 320ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 220ms ease;
 }
 
-.btn-kinetic--light::after,
-.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-kinetic::after {
+.btn-fx-peel.btn-kinetic--light::before {
     background: linear-gradient(
         315deg,
-        rgba(11, 45, 91, 0.20) 0%,
-        rgba(11, 45, 91, 0.20) 47%,
-        rgba(255, 255, 255, 0.96) 50%,
-        rgba(21, 178, 203, 0.36) 72%,
-        rgba(255, 255, 255, 0.25) 100%
+        rgba(11, 45, 91, 0.94) 0%,
+        rgba(13, 138, 158, 0.90) 47%,
+        rgba(212, 175, 55, 0.95) 50%,
+        rgba(255, 255, 255, 0.92) 56%,
+        rgba(255, 255, 255, 0) 66%
     );
-    box-shadow: -2px -2px 7px rgba(11, 45, 91, 0.16);
 }
 
-.btn-kinetic:hover::after,
-.btn-kinetic.is-hovered::after,
-.btn-kinetic:focus-visible::after {
-    width: var(--btn-peel-size, 20px);
-    height: var(--btn-peel-size, 20px);
+.btn-fx-peel::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: var(--btn-plane-size, 16px);
+    height: var(--btn-plane-size, 16px);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FEF3C7'%3E%3Cpath d='M21.4 2.6a1.4 1.4 0 0 0-1.98 0l-5.15 5.15-9.05-2.66a.8.8 0 0 0-.8.2L3.1 6.6a.6.6 0 0 0 .14.96l7.12 3.8-3.45 3.45-2.85-.46a.6.6 0 0 0-.52.17l-1.08 1.08a.5.5 0 0 0 .12.8l3.64 1.88 1.88 3.64a.5.5 0 0 0 .8.12l1.08-1.08a.6.6 0 0 0 .17-.52l-.46-2.85 3.45-3.45 3.8 7.12a.6.6 0 0 0 .96.14l1.31-1.32a.8.8 0 0 0 .2-.8l-2.66-9.05 5.15-5.15a1.4 1.4 0 0 0 0-1.98z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    filter: drop-shadow(-1px 2px 3px rgba(5, 22, 46, 0.45));
+    transform: translate(10px, 10px) scale(0.35) rotate(-14deg);
+    transition:
+        transform 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        opacity 220ms ease;
+}
+
+.btn-fx-peel:hover::before,
+.btn-fx-peel.is-hovered::before,
+.btn-fx-peel:focus-visible::before {
+    width: var(--btn-peel-size, 38px);
+    height: var(--btn-peel-size, 38px);
     opacity: 1;
 }
 
-.btn-kinetic:active::after {
-    width: calc(var(--btn-peel-size, 20px) * 0.72);
-    height: calc(var(--btn-peel-size, 20px) * 0.72);
+.btn-fx-peel:hover::after,
+.btn-fx-peel.is-hovered::after,
+.btn-fx-peel:focus-visible::after {
+    opacity: 1;
+    transform: translate(-1px, -1px) scale(1) rotate(0deg);
 }
 
-.btn-kinetic.btn-primary-glow,
-.btn-kinetic.btn-glass-dark,
-.btn-kinetic.btn-shimmer {
-    --btn-peel-size: 24px;
+.btn-fx-peel:active::before {
+    width: calc(var(--btn-peel-size, 38px) * 0.8);
+    height: calc(var(--btn-peel-size, 38px) * 0.8);
 }
 
-.btn-kinetic--wide {
-    --btn-peel-size: 22px;
+.btn-fx-peel:active::after {
+    transform: translate(2px, 2px) scale(0.84) rotate(-6deg);
 }
 
-.btn-kinetic--compact {
-    --btn-peel-size: 12px;
+.btn-fx-peel.btn-primary-glow,
+.btn-fx-peel.btn-glass-dark,
+.btn-fx-peel.btn-shimmer {
+    --btn-peel-size: 46px;
+    --btn-plane-size: 20px;
 }
 
-/* Ripple (click/press expanding wave) */
+.btn-fx-peel.btn-kinetic--wide {
+    --btn-peel-size: 42px;
+    --btn-plane-size: 18px;
+}
+
+.btn-fx-peel.btn-kinetic--compact {
+    --btn-peel-size: 26px;
+    --btn-plane-size: 12px;
+}
+
+.btn-fx-peel.btn-kinetic--compact::after {
+    right: 2px;
+    bottom: 2px;
+}
+
+/* 4. Ripple ONLY (click/press expanding wave) */
 @keyframes btnRippleExpand {
     from {
         transform: translate(-50%, -50%) scale(0);
@@ -1478,7 +1524,7 @@ details > summary::-webkit-details-marker { display: none; }
     }
 }
 
-.btn-ripple-wave {
+.btn-fx-ripple > .btn-ripple-wave {
     position: absolute;
     border-radius: 9999px;
     pointer-events: none;
@@ -1494,8 +1540,7 @@ details > summary::-webkit-details-marker { display: none; }
     will-change: transform, opacity;
 }
 
-.btn-kinetic--light > .btn-ripple-wave,
-.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-kinetic > .btn-ripple-wave {
+.btn-fx-ripple.btn-kinetic--light > .btn-ripple-wave {
     background: radial-gradient(
         circle,
         rgba(13, 138, 158, 0.30) 0%,
@@ -1558,15 +1603,20 @@ details > summary::-webkit-details-marker { display: none; }
 
     .btn-kinetic,
     .btn-kinetic:hover,
-    .btn-kinetic:active {
+    .btn-kinetic:active,
+    .btn-fx-magnetic,
+    .btn-fx-magnetic:hover,
+    .btn-fx-magnetic:active {
         translate: none !important;
         scale: none !important;
         transition: none !important;
     }
 
-    .btn-kinetic::after,
+    .btn-fx-peel::before,
+    .btn-fx-peel::after,
     .btn-ripple-wave {
         display: none !important;
         animation: none !important;
+        transition: none !important;
     }
 }

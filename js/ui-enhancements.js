@@ -431,7 +431,8 @@
     }
 
     // ------------------------------------------------------------------------
-    // 8. Kinetic Button Animations (Ripple, Spotlight, Magnetic, Peel)
+    // 8. Kinetic Button Animations (One Distinct Effect Per Button)
+    //    Effects: peel (airplane corner) | spotlight | magnetic | ripple
     // ------------------------------------------------------------------------
     function initKineticButtons() {
         const EXPLICIT_IDS = new Set([
@@ -451,9 +452,20 @@
             "glass-nav-link--active",
             "glass-mobile-btn"
         ];
+        const FX_CYCLE = ["peel", "spotlight", "magnetic", "ripple"];
+        const FX_VALID = new Set(FX_CYCLE);
+        const MAGNETIC_IDS = new Set([
+            "navWhatsAppBtn",
+            "floatingWhatsAppBtn",
+            "backToTopBtn",
+            "mobileMenuBtn",
+            "openInMapsBtn"
+        ]);
         const CANDIDATE_SELECTOR = "button, [role='button'], a";
         const magState = new WeakMap();
         let activeHoverBtn = null;
+        let cycleIndex = 0;
+        let lastAssignedFx = null;
 
         const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
@@ -498,6 +510,37 @@
             return false;
         }
 
+        function resolveButtonEffect(el) {
+            const explicit = (el.getAttribute("data-btn-fx") || "").toLowerCase();
+            if (FX_VALID.has(explicit)) return explicit;
+            if (el.classList.contains("btn-primary-glow")) return "peel";
+            if (el.classList.contains("btn-glass-dark")) return "spotlight";
+            if (el.id && MAGNETIC_IDS.has(el.id)) return "magnetic";
+            if (
+                el.classList.contains("glass-nav-link") ||
+                el.classList.contains("glass-nav-link--active")
+            ) {
+                return "spotlight";
+            }
+            if (el.tagName === "BUTTON") {
+                const effectiveType = (
+                    (typeof el.type === "string" && el.type) ||
+                    el.getAttribute("type") ||
+                    "submit"
+                ).toLowerCase();
+                if (effectiveType === "submit") {
+                    return "ripple";
+                }
+            }
+            let fx = FX_CYCLE[cycleIndex % FX_CYCLE.length];
+            cycleIndex++;
+            if (fx === lastAssignedFx) {
+                fx = FX_CYCLE[cycleIndex % FX_CYCLE.length];
+                cycleIndex++;
+            }
+            return fx;
+        }
+
         function detectLightSurface(el) {
             const cs = window.getComputedStyle(el);
             const bg = parseRgba(cs.backgroundColor);
@@ -519,8 +562,16 @@
         function tagButton(el) {
             if (!isButtonElement(el)) return false;
             if (el.dataset.kineticBound === "1") return true;
+            const fx = resolveButtonEffect(el);
+            if (
+                !el.classList.contains("glass-nav-link") &&
+                !el.classList.contains("glass-nav-link--active")
+            ) {
+                lastAssignedFx = fx;
+            }
             el.dataset.kineticBound = "1";
-            el.classList.add("btn-kinetic");
+            el.dataset.btnFx = fx;
+            el.classList.add("btn-kinetic", `btn-fx-${fx}`);
             el.classList.toggle("btn-kinetic--light", detectLightSurface(el));
             return true;
         }
@@ -555,12 +606,15 @@
             };
         }
 
-        function resetMagnetic(btn) {
+        function clearHoverState(btn) {
             if (!btn) return;
-            btn.style.setProperty("--btn-mag-x", "0px");
-            btn.style.setProperty("--btn-mag-y", "0px");
-            magState.set(btn, { targetX: 0, targetY: 0 });
-            btn.classList.remove("is-hovered", "is-magnet-active");
+            btn.classList.remove("is-hovered");
+            if (btn.dataset.btnFx === "magnetic") {
+                btn.style.setProperty("--btn-mag-x", "0px");
+                btn.style.setProperty("--btn-mag-y", "0px");
+                magState.set(btn, { targetX: 0, targetY: 0 });
+                btn.classList.remove("is-magnet-active");
+            }
         }
 
         function getKineticTarget(rawTarget) {
@@ -577,7 +631,7 @@
 
         function spawnRipple(btn, clientX, clientY) {
             if (prefersReducedMotion || !btn || btn.disabled) return;
-            btn.classList.add("btn-kinetic");
+            if (btn.dataset.btnFx !== "ripple") return;
             btn.classList.toggle("btn-kinetic--light", detectLightSurface(btn));
 
             const rect = btn.getBoundingClientRect();
@@ -622,18 +676,21 @@
             }).observe(document.body, { childList: true, subtree: true });
         }
 
-        // Event-delegated Spotlight & Magnetic tracking
+        // Event-delegated per-effect hover tracking (strictly isolated)
         document.addEventListener(
             "pointermove",
             (e) => {
                 const btn = getKineticTarget(e.target);
 
                 if (activeHoverBtn && activeHoverBtn !== btn) {
-                    resetMagnetic(activeHoverBtn);
+                    clearHoverState(activeHoverBtn);
                     activeHoverBtn = null;
                 }
 
                 if (!btn || btn.disabled) return;
+
+                const fx = btn.dataset.btnFx;
+                if (fx === "ripple") return;
 
                 const isEntering = activeHoverBtn !== btn;
                 if (isEntering) {
@@ -644,14 +701,14 @@
 
                 const rect = btn.getBoundingClientRect();
                 classifySize(btn, rect);
-                const { scaleX, scaleY } = getLocalMetrics(btn, rect);
 
-                const spotX = (e.clientX - rect.left) / scaleX;
-                const spotY = (e.clientY - rect.top) / scaleY;
-                btn.style.setProperty("--btn-spot-x", `${spotX.toFixed(1)}px`);
-                btn.style.setProperty("--btn-spot-y", `${spotY.toFixed(1)}px`);
-
-                if (!prefersReducedMotion && e.pointerType !== "touch") {
+                if (fx === "spotlight") {
+                    const { scaleX, scaleY } = getLocalMetrics(btn, rect);
+                    const spotX = (e.clientX - rect.left) / scaleX;
+                    const spotY = (e.clientY - rect.top) / scaleY;
+                    btn.style.setProperty("--btn-spot-x", `${spotX.toFixed(1)}px`);
+                    btn.style.setProperty("--btn-spot-y", `${spotY.toFixed(1)}px`);
+                } else if (fx === "magnetic" && !prefersReducedMotion && e.pointerType !== "touch") {
                     const rendered = getRenderedTranslate(btn);
                     const baseLeft = rect.left - rendered.x;
                     const baseTop = rect.top - rendered.y;
@@ -686,7 +743,7 @@
             (e) => {
                 if (!activeHoverBtn) return;
                 if (!e.relatedTarget || !activeHoverBtn.contains(e.relatedTarget)) {
-                    resetMagnetic(activeHoverBtn);
+                    clearHoverState(activeHoverBtn);
                     activeHoverBtn = null;
                 }
             },
@@ -695,20 +752,20 @@
 
         const clearActive = () => {
             if (activeHoverBtn) {
-                resetMagnetic(activeHoverBtn);
+                clearHoverState(activeHoverBtn);
                 activeHoverBtn = null;
             }
         };
         window.addEventListener("blur", clearActive);
         document.addEventListener("pointercancel", clearActive, { passive: true });
 
-        // Event-delegated Ripple on pointer press & keyboard activation
+        // Event-delegated Ripple ONLY on ripple-assigned buttons
         document.addEventListener(
             "pointerdown",
             (e) => {
                 if (e.pointerType === "mouse" && e.button !== 0) return;
                 const btn = getKineticTarget(e.target);
-                if (!btn || btn.disabled) return;
+                if (!btn || btn.disabled || btn.dataset.btnFx !== "ripple") return;
                 spawnRipple(btn, e.clientX, e.clientY);
             },
             { passive: true }
@@ -719,6 +776,7 @@
             if (e.key !== "Enter" && e.key !== " ") return;
             const target = e.target instanceof Element ? e.target : null;
             if (!target || !target.matches(".btn-kinetic")) return;
+            if (target.dataset.btnFx !== "ripple") return;
             spawnRipple(target, null, null);
         });
     }
