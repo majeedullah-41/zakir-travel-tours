@@ -1317,6 +1317,194 @@ details > summary::-webkit-details-marker { display: none; }
 ::-webkit-scrollbar-thumb:hover { background: #0B2D5B; }
 
 /* ==========================================================================
+   Kinetic Button Micro-Animations: Ripple, Spotlight, Magnetic & Peel
+   ========================================================================== */
+
+:where(.btn-kinetic:not(.fixed):not(.absolute)) {
+    position: relative;
+}
+
+.btn-kinetic {
+    overflow: hidden;
+    isolation: isolate;
+    translate: var(--btn-mag-x, 0px) var(--btn-mag-y, 0px);
+    transition:
+        translate 480ms cubic-bezier(0.22, 1.4, 0.36, 1),
+        scale 180ms var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out),
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        opacity var(--dur-fast) ease;
+    will-change: translate;
+}
+
+.btn-kinetic.is-magnet-active {
+    transition:
+        translate 90ms cubic-bezier(0.22, 1, 0.36, 1),
+        scale 180ms var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out),
+        background-color var(--dur-fast) ease,
+        border-color var(--dur-fast) ease,
+        color var(--dur-fast) ease,
+        opacity var(--dur-fast) ease;
+}
+
+.btn-kinetic:active:not(:disabled) {
+    scale: 0.975;
+}
+
+.btn-kinetic:disabled {
+    translate: none;
+    scale: none;
+}
+
+/* Spotlight (cursor-tracking radial glow) */
+.btn-kinetic::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out);
+    background: radial-gradient(
+        150px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(125, 211, 252, 0.14) 38%,
+        transparent 72%
+    );
+}
+
+.btn-kinetic--light::before,
+.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-kinetic::before {
+    background: radial-gradient(
+        160px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
+        rgba(13, 138, 158, 0.22) 0%,
+        rgba(21, 178, 203, 0.10) 42%,
+        transparent 74%
+    );
+}
+
+.btn-kinetic:hover::before,
+.btn-kinetic.is-hovered::before {
+    opacity: 1;
+}
+
+/* Peel (corner fold reveal; overrides legacy .btn-shimmer sweep) */
+.btn-shimmer.btn-kinetic::after {
+    top: auto;
+    left: auto;
+    transform: none;
+    animation: none;
+}
+
+.btn-kinetic::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2;
+    border-top-left-radius: 6px;
+    background: linear-gradient(
+        315deg,
+        rgba(5, 22, 46, 0.38) 0%,
+        rgba(5, 22, 46, 0.38) 47%,
+        rgba(255, 255, 255, 0.82) 50%,
+        rgba(253, 230, 138, 0.52) 70%,
+        rgba(255, 255, 255, 0.14) 100%
+    );
+    box-shadow: -3px -3px 8px rgba(5, 22, 46, 0.26);
+    opacity: 0;
+    transition:
+        width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 220ms ease;
+}
+
+.btn-kinetic--light::after,
+.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-kinetic::after {
+    background: linear-gradient(
+        315deg,
+        rgba(11, 45, 91, 0.20) 0%,
+        rgba(11, 45, 91, 0.20) 47%,
+        rgba(255, 255, 255, 0.96) 50%,
+        rgba(21, 178, 203, 0.36) 72%,
+        rgba(255, 255, 255, 0.25) 100%
+    );
+    box-shadow: -2px -2px 7px rgba(11, 45, 91, 0.16);
+}
+
+.btn-kinetic:hover::after,
+.btn-kinetic.is-hovered::after,
+.btn-kinetic:focus-visible::after {
+    width: var(--btn-peel-size, 20px);
+    height: var(--btn-peel-size, 20px);
+    opacity: 1;
+}
+
+.btn-kinetic:active::after {
+    width: calc(var(--btn-peel-size, 20px) * 0.72);
+    height: calc(var(--btn-peel-size, 20px) * 0.72);
+}
+
+.btn-kinetic.btn-primary-glow,
+.btn-kinetic.btn-glass-dark,
+.btn-kinetic.btn-shimmer {
+    --btn-peel-size: 24px;
+}
+
+.btn-kinetic--wide {
+    --btn-peel-size: 22px;
+}
+
+.btn-kinetic--compact {
+    --btn-peel-size: 12px;
+}
+
+/* Ripple (click/press expanding wave) */
+@keyframes btnRippleExpand {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.9;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+.btn-ripple-wave {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.50) 0%,
+        rgba(125, 211, 252, 0.28) 52%,
+        rgba(255, 255, 255, 0) 76%
+    );
+    transform: translate(-50%, -50%) scale(0);
+    animation: btnRippleExpand 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.btn-kinetic--light > .btn-ripple-wave,
+.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-kinetic > .btn-ripple-wave {
+    background: radial-gradient(
+        circle,
+        rgba(13, 138, 158, 0.30) 0%,
+        rgba(11, 45, 91, 0.16) 52%,
+        rgba(13, 138, 158, 0) 76%
+    );
+}
+
+/* ==========================================================================
    Reduced Motion Preference (WCAG 2.3.3)
    ========================================================================== */
 
@@ -1366,5 +1554,19 @@ details > summary::-webkit-details-marker { display: none; }
     #backToTopBtn {
         transform: none !important;
         transition: none !important;
+    }
+
+    .btn-kinetic,
+    .btn-kinetic:hover,
+    .btn-kinetic:active {
+        translate: none !important;
+        scale: none !important;
+        transition: none !important;
+    }
+
+    .btn-kinetic::after,
+    .btn-ripple-wave {
+        display: none !important;
+        animation: none !important;
     }
 }

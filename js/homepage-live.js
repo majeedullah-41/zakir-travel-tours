@@ -175,8 +175,10 @@
             updateCalculator();
         });
 
-        checkAdminHashRoute();
-        window.addEventListener("hashchange", checkAdminHashRoute);
+        if (getAdminDrawerElements()) {
+            checkAdminHashRoute();
+            window.addEventListener("hashchange", checkAdminHashRoute);
+        }
 
         document.addEventListener("click", (e) => {
             const target = e.target instanceof Element ? e.target : null;
@@ -1075,11 +1077,16 @@
         };
 
         if (primaryDeal) {
+            const rawMonthLabel = String(primaryDeal.monthLabel || "").trim();
+            const isFallbackMonthLabel =
+                !rawMonthLabel || rawMonthLabel.toLowerCase() === "upcoming & seasonal";
             setText(
                 "spotlightMonthLabel",
-                activeDeals.length > 1
-                    ? `${primaryDeal.monthLabel || "Upcoming & Seasonal"} & Special Seasonal Offers`
-                    : `${primaryDeal.monthLabel || "Upcoming & Seasonal"} & Upcoming`
+                isFallbackMonthLabel
+                    ? "Upcoming & Seasonal"
+                    : activeDeals.length > 1
+                      ? `${rawMonthLabel} & Special Seasonal Offers`
+                      : `${rawMonthLabel} & Upcoming`
             );
             const titleWords = String(primaryDeal.title || "UMRAH PACKAGE").trim().split(/\s+/);
             setText("spotlightTitlePrimary", titleWords[0] || "UMRAH");
@@ -2315,23 +2322,26 @@
         if (modal) modal.classList.add("hidden");
     }
 
-    function openAdminPortalDrawer() {
-        if (!AdminPortalManager) {
-            window.location.href = "admin.html";
-            return;
-        }
+    function getAdminDrawerElements() {
         const drawer = document.getElementById("adminPortalDrawer");
         const mountNode = document.getElementById("adminPortalMount");
-        if (!drawer || !mountNode) {
-            window.location.href = "admin.html";
+        if (!drawer || !mountNode) return null;
+        return { drawer, mountNode };
+    }
+
+    function openAdminPortalDrawer() {
+        const PortalManager = window.AdminPortalManager || AdminPortalManager;
+        const elements = getAdminDrawerElements();
+        if (!PortalManager || !elements) {
             return;
         }
+        const { drawer, mountNode } = elements;
 
         drawer.classList.remove("hidden");
         document.body.style.overflow = "hidden";
 
         if (!adminDrawerInstance) {
-            adminDrawerInstance = new AdminPortalManager(mountNode, {
+            adminDrawerInstance = new PortalManager(mountNode, {
                 isDrawer: true,
                 onCloseDrawer: () => closeAdminPortalDrawer()
             });
@@ -2352,7 +2362,8 @@
 
     function closeAdminPortalDrawer() {
         const drawer = document.getElementById("adminPortalDrawer");
-        if (drawer) drawer.classList.add("hidden");
+        if (!drawer) return;
+        drawer.classList.add("hidden");
         document.body.style.overflow = "";
         if (window.location.hash === "#admin" || window.location.hash === "#/admin") {
             history.pushState("", document.title, window.location.pathname + window.location.search);
@@ -2360,8 +2371,9 @@
     }
 
     function checkAdminHashRoute() {
-        const hash = window.location.hash.toLowerCase();
-        const params = new URLSearchParams(window.location.search);
+        if (!getAdminDrawerElements()) return;
+        const hash = (window.location.hash || "").toLowerCase();
+        const params = new URLSearchParams(window.location.search || "");
         if (hash === "#admin" || hash === "#/admin" || params.get("admin") === "1") {
             openAdminPortalDrawer();
         }

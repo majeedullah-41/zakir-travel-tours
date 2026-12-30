@@ -430,10 +430,304 @@
         });
     }
 
+    // ------------------------------------------------------------------------
+    // 8. Kinetic Button Animations (Ripple, Spotlight, Magnetic, Peel)
+    // ------------------------------------------------------------------------
+    function initKineticButtons() {
+        const EXPLICIT_IDS = new Set([
+            "navWhatsAppBtn",
+            "mobileWhatsAppBtn",
+            "floatingWhatsAppBtn",
+            "notFoundWhatsAppBtn",
+            "openInMapsBtn"
+        ]);
+        const EXPLICIT_CLASSES = [
+            "btn-primary-glow",
+            "btn-glass-dark",
+            "btn-shimmer",
+            "dest-btn-primary",
+            "dest-btn-wa",
+            "glass-nav-link",
+            "glass-nav-link--active",
+            "glass-mobile-btn"
+        ];
+        const CANDIDATE_SELECTOR = "button, [role='button'], a";
+        const magState = new WeakMap();
+        let activeHoverBtn = null;
+
+        const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+        function parseRgba(str) {
+            if (!str) return null;
+            const m = str.match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+))?\s*\)/i);
+            if (!m) return null;
+            return {
+                r: parseFloat(m[1]),
+                g: parseFloat(m[2]),
+                b: parseFloat(m[3]),
+                a: m[4] === undefined ? 1 : parseFloat(m[4])
+            };
+        }
+
+        function perceivedLuminance(rgb) {
+            return (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+        }
+
+        function isButtonElement(el) {
+            if (!(el instanceof Element)) return false;
+            if (el.hasAttribute("data-no-kinetic")) return false;
+            if (el.classList.contains("skip-link")) return false;
+            if (el.tagName === "BUTTON") return true;
+            if (el.getAttribute("role") === "button") return true;
+            if (el.tagName === "A") {
+                if (el.querySelector('img[src*="logo-mark"]')) return false;
+                if (el.id && EXPLICIT_IDS.has(el.id)) return true;
+                for (let i = 0; i < EXPLICIT_CLASSES.length; i++) {
+                    if (el.classList.contains(EXPLICIT_CLASSES[i])) return true;
+                }
+                if (el.closest("#mobileMenu")) return true;
+                const cls = typeof el.className === "string" ? el.className : "";
+                if (
+                    /\brounded-/.test(cls) &&
+                    /\b(?:bg-|border\b|border-)/.test(cls) &&
+                    /\b(?:px-|py-|p-|w-|h-)/.test(cls)
+                ) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function detectLightSurface(el) {
+            const cs = window.getComputedStyle(el);
+            const bg = parseRgba(cs.backgroundColor);
+            if (bg && bg.a >= 0.45) {
+                return perceivedLuminance(bg) > 0.68;
+            }
+            const fg = parseRgba(cs.color);
+            if (fg) {
+                return perceivedLuminance(fg) < 0.45;
+            }
+            return false;
+        }
+
+        function classifySize(btn, rect) {
+            btn.classList.toggle("btn-kinetic--compact", rect.width <= 64 || rect.height <= 36);
+            btn.classList.toggle("btn-kinetic--wide", rect.width >= 320 && rect.height > 36);
+        }
+
+        function tagButton(el) {
+            if (!isButtonElement(el)) return false;
+            if (el.dataset.kineticBound === "1") return true;
+            el.dataset.kineticBound = "1";
+            el.classList.add("btn-kinetic");
+            el.classList.toggle("btn-kinetic--light", detectLightSurface(el));
+            return true;
+        }
+
+        function scanButtons(root) {
+            if (!root) return;
+            if (root instanceof Element && root.matches(CANDIDATE_SELECTOR)) {
+                tagButton(root);
+            }
+            if (typeof root.querySelectorAll === "function") {
+                root.querySelectorAll(CANDIDATE_SELECTOR).forEach(tagButton);
+            }
+        }
+
+        function getLocalMetrics(btn, rect) {
+            const width = btn.offsetWidth || rect.width || 1;
+            const height = btn.offsetHeight || rect.height || 1;
+            const scaleX = rect.width > 0 ? rect.width / width : 1;
+            const scaleY = rect.height > 0 ? rect.height / height : 1;
+            return { width, height, scaleX, scaleY };
+        }
+
+        function getRenderedTranslate(btn) {
+            const raw = window.getComputedStyle(btn).translate;
+            if (!raw || raw === "none") return { x: 0, y: 0 };
+            const parts = raw.trim().split(/\s+/);
+            const x = parseFloat(parts[0]);
+            const y = parts.length > 1 ? parseFloat(parts[1]) : 0;
+            return {
+                x: Number.isFinite(x) ? x : 0,
+                y: Number.isFinite(y) ? y : 0
+            };
+        }
+
+        function resetMagnetic(btn) {
+            if (!btn) return;
+            btn.style.setProperty("--btn-mag-x", "0px");
+            btn.style.setProperty("--btn-mag-y", "0px");
+            magState.set(btn, { targetX: 0, targetY: 0 });
+            btn.classList.remove("is-hovered", "is-magnet-active");
+        }
+
+        function getKineticTarget(rawTarget) {
+            const target = rawTarget instanceof Element ? rawTarget : null;
+            if (!target) return null;
+            const existing = target.closest(".btn-kinetic");
+            if (existing) return existing;
+            const candidate = target.closest(CANDIDATE_SELECTOR);
+            if (candidate && tagButton(candidate)) {
+                return candidate;
+            }
+            return null;
+        }
+
+        function spawnRipple(btn, clientX, clientY) {
+            if (prefersReducedMotion || !btn || btn.disabled) return;
+            btn.classList.add("btn-kinetic");
+            btn.classList.toggle("btn-kinetic--light", detectLightSurface(btn));
+
+            const rect = btn.getBoundingClientRect();
+            const { width: localW, height: localH, scaleX, scaleY } = getLocalMetrics(btn, rect);
+
+            const x = clientX == null ? localW / 2 : (clientX - rect.left) / scaleX;
+            const y = clientY == null ? localH / 2 : (clientY - rect.top) / scaleY;
+            const maxDistX = Math.max(x, localW - x);
+            const maxDistY = Math.max(y, localH - y);
+            const size = Math.ceil(Math.hypot(maxDistX, maxDistY) * 2);
+
+            const existingWaves = btn.querySelectorAll(":scope > .btn-ripple-wave");
+            if (existingWaves.length >= 3) {
+                existingWaves[0].remove();
+            }
+
+            const wave = document.createElement("span");
+            wave.className = "btn-ripple-wave";
+            wave.setAttribute("aria-hidden", "true");
+            wave.style.width = `${size}px`;
+            wave.style.height = `${size}px`;
+            wave.style.left = `${x}px`;
+            wave.style.top = `${y}px`;
+            btn.appendChild(wave);
+
+            const cleanup = () => wave.remove();
+            wave.addEventListener("animationend", cleanup, { once: true });
+            setTimeout(cleanup, 700);
+        }
+
+        // Initial scan + observe dynamically injected UI (deals, cards, admin tabs)
+        scanButtons(document);
+        if ("MutationObserver" in window && document.body) {
+            new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    mutation.addedNodes.forEach((node) => {
+                        if (!(node instanceof Element)) return;
+                        if (node.classList.contains("btn-ripple-wave")) return;
+                        scanButtons(node);
+                    });
+                });
+            }).observe(document.body, { childList: true, subtree: true });
+        }
+
+        // Event-delegated Spotlight & Magnetic tracking
+        document.addEventListener(
+            "pointermove",
+            (e) => {
+                const btn = getKineticTarget(e.target);
+
+                if (activeHoverBtn && activeHoverBtn !== btn) {
+                    resetMagnetic(activeHoverBtn);
+                    activeHoverBtn = null;
+                }
+
+                if (!btn || btn.disabled) return;
+
+                const isEntering = activeHoverBtn !== btn;
+                if (isEntering) {
+                    btn.classList.toggle("btn-kinetic--light", detectLightSurface(btn));
+                    activeHoverBtn = btn;
+                }
+                btn.classList.add("is-hovered");
+
+                const rect = btn.getBoundingClientRect();
+                classifySize(btn, rect);
+                const { scaleX, scaleY } = getLocalMetrics(btn, rect);
+
+                const spotX = (e.clientX - rect.left) / scaleX;
+                const spotY = (e.clientY - rect.top) / scaleY;
+                btn.style.setProperty("--btn-spot-x", `${spotX.toFixed(1)}px`);
+                btn.style.setProperty("--btn-spot-y", `${spotY.toFixed(1)}px`);
+
+                if (!prefersReducedMotion && e.pointerType !== "touch") {
+                    const rendered = getRenderedTranslate(btn);
+                    const baseLeft = rect.left - rendered.x;
+                    const baseTop = rect.top - rendered.y;
+                    const halfW = rect.width / 2 || 1;
+                    const halfH = rect.height / 2 || 1;
+                    const nx = clamp((e.clientX - (baseLeft + halfW)) / halfW, -1, 1);
+                    const ny = clamp((e.clientY - (baseTop + halfH)) / halfH, -1, 1);
+
+                    let maxX = 6;
+                    let maxY = 4.5;
+                    if (btn.classList.contains("btn-kinetic--compact")) {
+                        maxX = 3;
+                        maxY = 3;
+                    } else if (btn.classList.contains("btn-kinetic--wide")) {
+                        maxX = 4;
+                        maxY = 2.5;
+                    }
+
+                    const targetX = +(nx * maxX).toFixed(2);
+                    const targetY = +(ny * maxY).toFixed(2);
+                    magState.set(btn, { targetX, targetY });
+                    btn.classList.add("is-magnet-active");
+                    btn.style.setProperty("--btn-mag-x", `${targetX}px`);
+                    btn.style.setProperty("--btn-mag-y", `${targetY}px`);
+                }
+            },
+            { passive: true }
+        );
+
+        document.addEventListener(
+            "pointerout",
+            (e) => {
+                if (!activeHoverBtn) return;
+                if (!e.relatedTarget || !activeHoverBtn.contains(e.relatedTarget)) {
+                    resetMagnetic(activeHoverBtn);
+                    activeHoverBtn = null;
+                }
+            },
+            { passive: true }
+        );
+
+        const clearActive = () => {
+            if (activeHoverBtn) {
+                resetMagnetic(activeHoverBtn);
+                activeHoverBtn = null;
+            }
+        };
+        window.addEventListener("blur", clearActive);
+        document.addEventListener("pointercancel", clearActive, { passive: true });
+
+        // Event-delegated Ripple on pointer press & keyboard activation
+        document.addEventListener(
+            "pointerdown",
+            (e) => {
+                if (e.pointerType === "mouse" && e.button !== 0) return;
+                const btn = getKineticTarget(e.target);
+                if (!btn || btn.disabled) return;
+                spawnRipple(btn, e.clientX, e.clientY);
+            },
+            { passive: true }
+        );
+
+        document.addEventListener("keydown", (e) => {
+            if (e.repeat) return;
+            if (e.key !== "Enter" && e.key !== " ") return;
+            const target = e.target instanceof Element ? e.target : null;
+            if (!target || !target.matches(".btn-kinetic")) return;
+            spawnRipple(target, null, null);
+        });
+    }
+
     // Boot
     function init() {
         initMobileMenu();
         initScrollChrome();
+        initKineticButtons();
         initRevealsAndSpotlight();
         initAccessibleModals();
         initWhatsAppFeedback();
