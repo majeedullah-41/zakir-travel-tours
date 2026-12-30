@@ -445,6 +445,10 @@
         const EXPLICIT_CLASSES = [
             "btn-primary-glow",
             "btn-glass-dark",
+            "btn-glass-navy",
+            "btn-glass-teal",
+            "btn-glass-emerald",
+            "btn-glass-frost",
             "btn-shimmer",
             "dest-btn-primary",
             "dest-btn-wa",

@@ -1392,17 +1392,17 @@
 
                             <!-- Action Buttons (Compact side-by-side row on Mobile & Laptop) -->
                             <div class="mt-4 sm:mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-                                <button type="button" data-book-service="${escapeHtmlAttr(bookingLabel)}" class="bg-navy hover:bg-navy-light text-white font-bold px-3.5 sm:px-8 py-2.5 sm:py-3.5 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
+                                <button type="button" data-book-service="${escapeHtmlAttr(bookingLabel)}" class="btn-glass-navy font-bold px-4 sm:px-8 py-2.5 sm:py-3.5 rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
                                     <i class="fa-solid fa-calendar-check text-teal-light"></i>
                                     <span>Reserve Your Seat Now</span>
                                 </button>
-                                <a href="https://wa.me/${activeWA}?text=${waText}" target="_blank" rel="noopener noreferrer" class="bg-teal hover:bg-teal-dark text-white font-bold px-3.5 sm:px-8 py-2.5 sm:py-3.5 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
+                                <a href="https://wa.me/${activeWA}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-glass-teal font-bold px-4 sm:px-8 py-2.5 sm:py-3.5 rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
                                     <i class="fa-brands fa-whatsapp text-sm sm:text-xl"></i>
                                     <span>Book via WhatsApp</span>
                                 </a>
                                 ${
                                     deal.showFlyerButton !== false
-                                        ? `<button type="button" data-open-flyer="${escapeHtmlAttr(deal.id)}" class="bg-slate-100 hover:bg-teal-accent text-navy font-bold px-3.5 sm:px-6 py-2.5 sm:py-3.5 rounded-xl border border-teal/30 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
+                                        ? `<button type="button" data-open-flyer="${escapeHtmlAttr(deal.id)}" class="btn-glass-frost font-bold px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
                                             <i class="fa-solid fa-file-image text-teal"></i>
                                             <span>View Latest Flyer</span>
                                            </button>`
@@ -1577,11 +1577,11 @@
 
                     <!-- Action Buttons (Single-line clean buttons) -->
                     <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
-                        <button type="button" data-book-service="${escapeHtmlAttr(`${pkg.title} (PKR ${formatPKR(pkg.price)})`)}" class="bg-navy hover:bg-navy-light text-white font-extrabold text-[11.5px] py-3 px-2.5 rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <button type="button" data-book-service="${escapeHtmlAttr(`${pkg.title} (PKR ${formatPKR(pkg.price)})`)}" class="btn-glass-navy font-extrabold text-[11.5px] py-3 px-2.5 rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap">
                             <i class="fa-solid fa-paper-plane text-teal-light text-[11px]"></i>
                             <span>Quick Book</span>
                         </button>
-                        <a href="https://wa.me/${activeWA}?text=${waText}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11.5px] py-3 px-2.5 rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <a href="https://wa.me/${activeWA}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-glass-emerald font-extrabold text-[11.5px] py-3 px-2.5 rounded-xl flex items-center justify-center gap-1.5 whitespace-nowrap">
                             <i class="fa-brands fa-whatsapp text-sm"></i>
                             <span>WhatsApp</span>
                         </a>
@@ -1663,10 +1663,10 @@
                     </div>
 
                     <div class="flex items-center gap-2 pt-2">
-                        <button type="button" data-book-service="${escapeHtmlAttr(`${v.countryName} - ${v.visaType} (PKR ${formatPKR(v.pricePKR)})`)}" class="flex-1 text-navy hover:bg-navy hover:text-white font-bold text-xs py-2.5 px-3 rounded-xl bg-slate-100 transition-colors">
+                        <button type="button" data-book-service="${escapeHtmlAttr(`${v.countryName} - ${v.visaType} (PKR ${formatPKR(v.pricePKR)})`)}" class="flex-1 btn-glass-frost font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center">
                             Apply / Inquire
                         </button>
-                        <a href="https://wa.me/${activeWA}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2.5 px-3.5 rounded-xl transition-colors flex items-center gap-1.5" title="Inquire on WhatsApp">
+                        <a href="https://wa.me/${activeWA}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-glass-emerald font-bold text-xs py-2.5 px-3.5 rounded-xl flex items-center gap-1.5" title="Inquire on WhatsApp">
                             <i class="fa-brands fa-whatsapp text-sm"></i>
                             <span>WhatsApp</span>
                         </a>
@@ -1946,14 +1946,14 @@
 
                             <!-- Action Buttons -->
                             <div class="mt-4 sm:mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4">
-                                <button type="button" data-wp-apply="${escapeHtmlAttr(country)}" class="bg-navy hover:bg-navy-light text-white font-bold px-3.5 sm:px-8 py-2.5 sm:py-3.5 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
+                                <button type="button" data-wp-apply="${escapeHtmlAttr(country)}" class="btn-glass-navy font-bold px-4 sm:px-8 py-2.5 sm:py-3.5 rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
                                     <i class="fa-solid fa-file-circle-check text-teal-light"></i><span>Apply Now</span>
                                 </button>
-                                <a href="https://wa.me/${activeWA}?text=${waText}" target="_blank" rel="noopener noreferrer" class="bg-teal hover:bg-teal-dark text-white font-bold px-3.5 sm:px-8 py-2.5 sm:py-3.5 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
+                                <a href="https://wa.me/${activeWA}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-glass-teal font-bold px-4 sm:px-8 py-2.5 sm:py-3.5 rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
                                     <i class="fa-brands fa-whatsapp text-sm sm:text-xl"></i><span>Inquire via WhatsApp</span>
                                 </a>
                                 ${prog.posterImageUrl ? `
-                                <button type="button" data-programme-poster="${escapeHtmlAttr(prog.posterImageUrl)}" class="bg-slate-100 hover:bg-teal-accent text-navy font-bold px-3.5 sm:px-6 py-2.5 sm:py-3.5 rounded-xl border border-teal/30 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
+                                <button type="button" data-programme-poster="${escapeHtmlAttr(prog.posterImageUrl)}" class="btn-glass-frost font-bold px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-2xl flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-base">
                                     <i class="fa-solid fa-file-image text-teal"></i><span>View Official Flyer</span>
                                 </button>` : ""}
                             </div>

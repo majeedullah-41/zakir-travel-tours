@@ -707,6 +707,120 @@ footer :focus-visible {
     transform: translateY(-2px);
 }
 
+/* Liquid Optical Glass CTA Button Variants (Light & Dark Stages) */
+.btn-glass-navy {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(21, 178, 203, 0.36) 0%, transparent 56%),
+        linear-gradient(165deg, rgba(16, 62, 128, 0.86) 0%, rgba(6, 28, 66, 0.84) 100%);
+    backdrop-filter: blur(16px) saturate(185%);
+    -webkit-backdrop-filter: blur(16px) saturate(185%);
+    color: #FFFFFF;
+    border: 1px solid rgba(125, 211, 252, 0.38);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(5, 22, 46, 0.35),
+        0 12px 26px -10px rgba(7, 43, 96, 0.55),
+        0 4px 12px -4px rgba(21, 178, 203, 0.25);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.btn-glass-navy:hover {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(21, 178, 203, 0.52) 0%, transparent 58%),
+        linear-gradient(165deg, rgba(18, 74, 152, 0.92) 0%, rgba(7, 34, 78, 0.88) 100%);
+    border-color: rgba(125, 211, 252, 0.62);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 16px 32px -10px rgba(14, 86, 181, 0.58),
+        0 0 18px -4px rgba(21, 178, 203, 0.42);
+}
+
+.btn-glass-teal {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(165, 243, 252, 0.36) 0%, transparent 54%),
+        linear-gradient(165deg, rgba(11, 128, 148, 0.86) 0%, rgba(7, 88, 112, 0.88) 100%);
+    backdrop-filter: blur(16px) saturate(185%);
+    -webkit-backdrop-filter: blur(16px) saturate(185%);
+    color: #FFFFFF;
+    border: 1px solid rgba(165, 243, 252, 0.48);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(5, 62, 82, 0.35),
+        0 12px 26px -10px rgba(13, 138, 158, 0.52),
+        0 4px 12px -4px rgba(21, 178, 203, 0.30);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.btn-glass-teal:hover {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(165, 243, 252, 0.48) 0%, transparent 56%),
+        linear-gradient(165deg, rgba(13, 148, 172, 0.92) 0%, rgba(9, 102, 128, 0.90) 100%);
+    border-color: rgba(207, 250, 254, 0.72);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        0 16px 32px -10px rgba(13, 138, 158, 0.62),
+        0 0 20px -4px rgba(21, 178, 203, 0.45);
+}
+
+.btn-glass-emerald {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(167, 243, 208, 0.32) 0%, transparent 54%),
+        linear-gradient(165deg, rgba(5, 135, 95, 0.86) 0%, rgba(4, 102, 74, 0.88) 100%);
+    backdrop-filter: blur(16px) saturate(185%);
+    -webkit-backdrop-filter: blur(16px) saturate(185%);
+    color: #FFFFFF;
+    border: 1px solid rgba(110, 231, 183, 0.46);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(4, 72, 54, 0.35),
+        0 12px 26px -10px rgba(4, 120, 87, 0.50),
+        0 4px 12px -4px rgba(16, 185, 129, 0.28);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.btn-glass-emerald:hover {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(167, 243, 208, 0.44) 0%, transparent 56%),
+        linear-gradient(165deg, rgba(6, 152, 108, 0.92) 0%, rgba(5, 118, 86, 0.90) 100%);
+    border-color: rgba(167, 243, 208, 0.68);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        0 16px 32px -10px rgba(4, 120, 87, 0.58),
+        0 0 18px -4px rgba(16, 185, 129, 0.42);
+}
+
+.btn-glass-frost {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(255, 255, 255, 0.94) 0%, transparent 58%),
+        linear-gradient(165deg, rgba(255, 255, 255, 0.74) 0%, rgba(224, 244, 249, 0.62) 100%);
+    backdrop-filter: blur(16px) saturate(185%);
+    -webkit-backdrop-filter: blur(16px) saturate(185%);
+    color: var(--color-navy);
+    border: 1px solid rgba(13, 138, 158, 0.26);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(11, 45, 91, 0.06),
+        0 10px 24px -12px rgba(11, 45, 91, 0.22),
+        0 2px 8px -2px rgba(21, 178, 203, 0.14);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease, background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.btn-glass-frost:hover {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(255, 255, 255, 1) 0%, transparent 60%),
+        linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(214, 244, 250, 0.82) 100%);
+    border-color: rgba(21, 178, 203, 0.54);
+    color: #072B60;
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 #FFFFFF,
+        0 14px 28px -10px rgba(13, 138, 158, 0.28),
+        0 0 16px -4px rgba(21, 178, 203, 0.24);
+}
+
 /* ==========================================================================
    Principle 6: Atmospheric Ambient Light Stages & Background Surfaces
    ========================================================================== */
@@ -1152,10 +1266,52 @@ footer :focus-visible {
     color: #FFFFFF;
     transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
-.dest-btn-primary { background: var(--color-navy); }
-.dest-btn-primary:hover { background: var(--color-navy-light); }
-.dest-btn-wa { background: #047857; }
-.dest-btn-wa:hover { background: #059669; }
+.dest-btn-primary {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(21, 178, 203, 0.36) 0%, transparent 56%),
+        linear-gradient(165deg, rgba(16, 62, 128, 0.86) 0%, rgba(6, 28, 66, 0.84) 100%);
+    backdrop-filter: blur(16px) saturate(185%);
+    -webkit-backdrop-filter: blur(16px) saturate(185%);
+    border: 1px solid rgba(125, 211, 252, 0.38);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 10px 22px -10px rgba(7, 43, 96, 0.52);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.dest-btn-primary:hover {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(21, 178, 203, 0.52) 0%, transparent 58%),
+        linear-gradient(165deg, rgba(18, 74, 152, 0.92) 0%, rgba(7, 34, 78, 0.88) 100%);
+    border-color: rgba(125, 211, 252, 0.62);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 14px 28px -10px rgba(14, 86, 181, 0.56),
+        0 0 16px -4px rgba(21, 178, 203, 0.38);
+}
+.dest-btn-wa {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(167, 243, 208, 0.32) 0%, transparent 54%),
+        linear-gradient(165deg, rgba(5, 135, 95, 0.86) 0%, rgba(4, 102, 74, 0.88) 100%);
+    backdrop-filter: blur(16px) saturate(185%);
+    -webkit-backdrop-filter: blur(16px) saturate(185%);
+    border: 1px solid rgba(110, 231, 183, 0.46);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 22px -10px rgba(4, 120, 87, 0.50);
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.dest-btn-wa:hover {
+    background:
+        radial-gradient(120% 140% at 15% 0%, rgba(167, 243, 208, 0.44) 0%, transparent 56%),
+        linear-gradient(165deg, rgba(6, 152, 108, 0.92) 0%, rgba(5, 118, 86, 0.90) 100%);
+    border-color: rgba(167, 243, 208, 0.68);
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        0 14px 28px -10px rgba(4, 120, 87, 0.58),
+        0 0 16px -4px rgba(16, 185, 129, 0.38);
+}
 
 /* Benefit & Step Cards (Layered Glass + 8pt padding) */
 .benefit-card {
@@ -1621,6 +1777,12 @@ details > summary::-webkit-details-marker { display: none; }
     .card-hover-lift:hover,
     .btn-primary-glow:hover,
     .btn-glass-dark:hover,
+    .btn-glass-navy:hover,
+    .btn-glass-teal:hover,
+    .btn-glass-emerald:hover,
+    .btn-glass-frost:hover,
+    .dest-btn-primary:hover,
+    .dest-btn-wa:hover,
     #backToTopBtn {
         transform: none !important;
         transition: none !important;
