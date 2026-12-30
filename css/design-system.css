@@ -1364,32 +1364,57 @@ details > summary::-webkit-details-marker { display: none; }
         opacity var(--dur-fast) ease;
 }
 
-/* 2. Spotlight ONLY (cursor-tracking radial glow) */
+/* 2. Spotlight ONLY (cursor-tracking radial glow matching active pill) */
 .btn-fx-spotlight::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    z-index: 1;
+    z-index: -1;
     opacity: 0;
     transition: opacity 240ms var(--ease-out);
     background: radial-gradient(
-        155px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
-        rgba(255, 255, 255, 0.36) 0%,
-        rgba(125, 211, 252, 0.16) 38%,
-        transparent 72%
+        140px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
+        rgba(21, 178, 203, 0.78) 0%,
+        rgba(14, 86, 181, 0.54) 48%,
+        rgba(14, 86, 181, 0) 80%
     );
+}
+
+.glass-nav-link--active.btn-fx-spotlight::before {
+    background: radial-gradient(
+        130px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(125, 211, 252, 0.18) 45%,
+        transparent 76%
+    );
+}
+
+.glass-nav-link.btn-fx-spotlight:hover,
+.glass-nav-link.btn-fx-spotlight.is-hovered {
+    background-color: rgba(14, 86, 181, 0.24);
+    box-shadow:
+        inset 0 1px 0 rgba(125, 211, 252, 0.36),
+        0 6px 16px -4px rgba(21, 178, 203, 0.38);
 }
 
 .btn-fx-spotlight.btn-kinetic--light::before,
 .glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-fx-spotlight::before {
     background: radial-gradient(
-        165px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
-        rgba(13, 138, 158, 0.24) 0%,
-        rgba(21, 178, 203, 0.12) 42%,
-        transparent 74%
+        150px circle at var(--btn-spot-x, 50%) var(--btn-spot-y, 50%),
+        rgba(21, 178, 203, 0.38) 0%,
+        rgba(14, 86, 181, 0.22) 48%,
+        rgba(14, 86, 181, 0) 78%
     );
+}
+
+.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-fx-spotlight:hover,
+.glass-header.is-scrolled .glass-nav-link:not(.glass-nav-link--active).btn-fx-spotlight.is-hovered {
+    background-color: rgba(21, 178, 203, 0.10);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 4px 14px -4px rgba(21, 178, 203, 0.30);
 }
 
 .btn-fx-spotlight:hover::before,
