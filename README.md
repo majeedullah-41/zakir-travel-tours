@@ -47,9 +47,10 @@ under tab **6. Enquiries** (status, search, WhatsApp/call reply, CSV
 export) — but only in the same browser the enquiry was made in. There is no
 shared enquiries inbox until the PHP backend is live (see below).
 
-> **Admin access.** The portal is protected by a local passphrase stored in
-> the browser. There is no shared account list — a passphrase set on one
-> device does not carry over to another.
+> **Admin access.** The Admin Portal is hidden from all public navigation,
+> footers, and page markup (and disallowed in `robots.txt` + `X-Robots-Tag:
+> noindex`). Staff access it directly via `/admin`. Login uses a local
+> passphrase stored in the browser until the PHP backend is deployed.
 
 ## Backend (PHP + MySQL — ready, dormant until hosting is bought)
 
@@ -103,9 +104,9 @@ python3 -m http.server 8000
   in and do not sync between devices.
 - **Team photos:** the team section on `contact.html` shows initials only
   until real photo URLs are added in the admin portal.
-- **Deal dates/prices:** the featured deal is seeded as Jan 26 – Feb 09, 2026
-  (14 nights, PKR 232,000). Update current dates/prices in the admin portal,
-  not in code.
+- **Deal dates/prices:** the featured deal defaults to evergreen schedule copy
+  (`Upcoming & Seasonal`, `Weekly Departures`, `Flexible Return`, 14 nights,
+  starting from PKR 232,000). Update live dates/prices via `/admin`.
 - **Tailwind build step:** Tailwind is still loaded from the CDN, which is
   not recommended for production. Switching to a build step needs a Vercel
   build configuration change and full visual testing — deliberately not done

@@ -1,2 +1,7 @@
+README.md
 LEAD-CAPTURE.md
 zakir-travel-tours-AUDIT-2026-11-06.md
+design-system/
+api/
+db/
+.env.example

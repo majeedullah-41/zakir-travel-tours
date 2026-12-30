@@ -1021,14 +1021,14 @@
         return [
             {
                 id: "deal_fallback_spotlight",
-                monthLabel: s.monthLabel || "January",
+                monthLabel: s.monthLabel || "Upcoming & Seasonal",
                 title: s.title || "UMRAH PACKAGE",
                 subtitle: "Complete spiritual peace of mind with our all-inclusive Umrah deal from Islamabad to Haramain.",
                 startingPrice: Number(s.startingPrice || 232000),
                 priceUnit: s.priceUnit || "PER PERSON (SHARING)",
                 badgeTag: "All-Inclusive Deal",
-                departureDate: s.departureDate || "Jan 26, 2026",
-                returnDate: s.returnDate || "Feb 09, 2026",
+                departureDate: s.departureDate || "Weekly Departures",
+                returnDate: s.returnDate || "Flexible Return",
                 duration: s.duration || "14 Nights",
                 madinahImageUrl:
                     s.madinahImageUrl ||
@@ -1078,8 +1078,8 @@
             setText(
                 "spotlightMonthLabel",
                 activeDeals.length > 1
-                    ? `${primaryDeal.monthLabel || "January"} & Special Seasonal Offers`
-                    : `${primaryDeal.monthLabel || "January"} & Upcoming`
+                    ? `${primaryDeal.monthLabel || "Upcoming & Seasonal"} & Special Seasonal Offers`
+                    : `${primaryDeal.monthLabel || "Upcoming & Seasonal"} & Upcoming`
             );
             const titleWords = String(primaryDeal.title || "UMRAH PACKAGE").trim().split(/\s+/);
             setText("spotlightTitlePrimary", titleWords[0] || "UMRAH");
@@ -1179,7 +1179,7 @@
                                 <i class="fa-solid ${deal.isPrimary ? "fa-crown text-amber-300" : "fa-bolt text-teal"}"></i>
                                 ${escapeHtmlAttr(deal.badgeTag || (deal.isPrimary ? "Primary Spotlight Deal" : "Limited Time Offer"))}
                             </span>
-                            <span class="font-script text-xl sm:text-3xl text-teal-dark">${escapeHtmlAttr(deal.monthLabel || "January")}</span>
+                            <span class="font-script text-xl sm:text-3xl text-teal-dark">${escapeHtmlAttr(deal.monthLabel || "Upcoming & Seasonal")}</span>
                             <h3 class="text-base sm:text-2xl font-black tracking-tight uppercase">
                                 <span class="text-navy">${escapeHtmlAttr(firstWord)}</span>
                                 <span class="text-teal-dark">${escapeHtmlAttr(restWords)}</span>
@@ -1188,7 +1188,7 @@
                         <div class="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500">
                             <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-navy shadow-sm">
                                 <i class="fa-regular fa-calendar-check text-teal"></i>
-                                Dep: <strong class="text-teal-dark">${escapeHtmlAttr(deal.departureDate || "Jan 26, 2026")}</strong>
+                                Dep: <strong class="text-teal-dark">${escapeHtmlAttr(deal.departureDate || "Weekly Departures")}</strong>
                             </span>
                             <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-navy shadow-sm">
                                 <i class="fa-regular fa-clock text-teal"></i>
@@ -1308,7 +1308,7 @@
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Departures</div>
                                     <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">
-                                        <span>${escapeHtmlAttr(deal.departureDate || "Jan 26, 2026")}</span>
+                                        <span>${escapeHtmlAttr(deal.departureDate || "Weekly Departures")}</span>
                                         <span class="text-[8px] sm:text-xs font-normal text-slate-500 block lg:inline">(Weekly Batches)</span>
                                     </div>
                                 </div>
@@ -1335,7 +1335,7 @@
                                 <div class="min-w-0">
                                     <div class="text-[8.5px] sm:text-xs font-bold uppercase tracking-wider text-navy leading-tight">Return / Schedule</div>
                                     <div class="text-[11px] sm:text-lg lg:text-xl font-extrabold text-teal-dark leading-tight mt-0.5">${escapeHtmlAttr(
-                                        deal.returnDate || "Feb 09, 2026"
+                                        deal.returnDate || "Flexible Return"
                                     )}</div>
                                 </div>
                             </div>
@@ -2278,19 +2278,19 @@
             }
         }
 
-        setTxt("flyerPreviewMonth", s.monthLabel || "January");
+        setTxt("flyerPreviewMonth", s.monthLabel || "Upcoming & Seasonal");
         setTxt("flyerPreviewTitle", s.title || "UMRAH PACKAGE");
         setTxt("flyerPreviewPrice", `PKR ${formatPKR(s.startingPrice || 232000)}`);
         setTxt("flyerPreviewUnit", s.priceUnit || "PER PERSON (SHARING)");
-        setTxt("flyerPreviewDep", s.departureDate || "Jan 26, 2026");
-        setTxt("flyerPreviewRet", s.returnDate || "Feb 09, 2026");
+        setTxt("flyerPreviewDep", s.departureDate || "Weekly Departures");
+        setTxt("flyerPreviewRet", s.returnDate || "Flexible Return");
         setTxt("flyerPreviewDur", s.duration || "14 Nights");
         setTxt("flyerPreviewPhones", `${c.managerPhone || "+92 349 0558345"} | ${c.secondaryPhone || "+92 343 4159182"}`);
 
         const flyerBookWA = document.getElementById("flyerModalWhatsAppBtn");
         if (flyerBookWA) {
             const msg = encodeURIComponent(
-                `Assalam-o-Alaikum ${c.agencyName || "Zakir Travel & Tours"}! I just viewed your ${s.monthLabel || "January"} ${s.title || "Umrah Package"} flyer (PKR ${formatPKR(s.startingPrice || 232000)}). Please share booking details.`
+                `Assalam-o-Alaikum ${c.agencyName || "Zakir Travel & Tours"}! I just viewed your ${s.monthLabel || "Upcoming & Seasonal"} ${s.title || "Umrah Package"} flyer (PKR ${formatPKR(s.startingPrice || 232000)}). Please share booking details.`
             );
             flyerBookWA.href = `https://wa.me/${activeWA}?text=${msg}`;
         }
