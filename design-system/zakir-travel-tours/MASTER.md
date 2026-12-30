@@ -1,101 +1,87 @@
 # Design System: Zakir Travel & Tours
 
-**Source:** Synthesized from `ui-ux-pro-max` searches (`luxury travel hospitality concierge agency` + `travel tourism agency booking hospitality`, Motion: `4/10 Standard`, Density: `5/10 Standard`) and Zakir Travel & Tours' existing brand identity.
+**Source:** Synthesized from `ui-ux-pro-max` (`luxury travel hospitality concierge agency`, Motion `4/10`, Density `5/10`) and enforced across **6 mandatory UI principles**:
+
+1. **Visual Hierarchy**
+2. **8-Point Grid (`8px` base spatial unit)**
+3. **Formal Modular Type Scale**
+4. **Full-Bleed Hero + Adaptive Floating Glass Header**
+5. **Layered Glass (3-Tier Dark & Light Optical Surfaces)**
+6. **Ambient Light (Multi-Source Radial Atmospheric Fields)**
 
 ---
 
-## 1. Visual Direction & Pattern
+## 1. Visual Hierarchy (3-Tier Weight System)
 
-- **Pattern:** Trust-First Hero + Service/Package Showcase + Social Proof + Direct WhatsApp Conversion
-- **Aesthetic:** Executive Maritime & Hospitality Glass (deep navy architectural hero, crisp frosted white cards, subtle teal/gold accents, high-contrast scannable data strips)
-- **Avoid (Anti-Patterns):**
-  - Low-contrast muted text (`#94A3B8` / `text-slate-400`) on white/light surfaces
-  - Illegible micro-text below `10px–11px`
-  - Uncontrolled infinite animations ignoring `prefers-reduced-motion`
-  - Stripping `:focus-visible` outlines without high-contrast replacements
-  - Complex multi-step booking friction (keep WhatsApp & modal inquiry paths direct and accessible)
-  - Duplicate element IDs across headers/footers on the same page
+| Layer | Purpose | Implementation |
+|-------|---------|----------------|
+| **Primary Focal** | Immediate orientation & conversion | `.type-display`, `.btn-primary-glow`, featured hero HQ card, featured flyer deals, CEO card |
+| **Secondary Supporting** | Explanation & comparison | `.type-lead` (`max-w-[60ch]`), `.btn-glass-dark`, `.type-h2`, `.glass-light-1` cards |
+| **Tertiary Metadata** | Grouping & micro-trust | `.type-eyebrow`, `.glass-dark-1` trust tiles, `.glass-pill` chips, `.type-caption` |
 
 ---
 
-## 2. Color Palette & WCAG AA Contrast Matrix
+## 2. Strict 8-Point Grid
 
-| Token / Role | Hex | Tailwind Class | Usage | Contrast Check |
-|--------------|-----|----------------|-------|----------------|
-| Primary Dark Canvas | `#05162E` | `bg-navy-dark` | Hero mesh base, footer, modal scrim base | White `#FFF` is **17.9:1** |
-| Primary Brand | `#0B2D5B` | `navy` | Headings, primary buttons, active icons | **14.3:1** on `#FFF` |
-| Primary Hover | `#16437E` | `navy-light` | Button/card interactive hover states | **10.0:1** on `#FFF` |
-| Accent Teal (UI) | `#0D8A9E` | `teal` | Borders, icons, large badges, gradients, focus rings (light) | **4.0:1** on `#FFF` (large UI/icons only) |
-| **Accessible Teal (Text)** | `#096979` | `text-teal-dark` | **Small eyebrow labels, links, price accents on light backgrounds** | **6.1:1** on `#FFF` (WCAG AA Pass) |
-| Teal Light (Dark BG) | `#15B2CB` | `text-teal-light` | Accent text & icons on `#05162E` / `#0B2D5B` | **> 8.0:1** on `#05162E` |
-| Teal Tint Surface | `#E6F6F8` | `bg-teal-accent` | Pill/badge soft background on light surfaces | Pair with `#096979` or `#0B2D5B` text |
-| Heritage Gold (Dark BG) | `#D4AF37` / `#FDE68A` | `gold` / `text-amber-300` | Stars, HQ crown badges, hero italic accent | **> 9.0:1** on `#05162E` |
-| **Accessible Gold (Text)** | `#A16207` | `text-gold-dark` / `text-amber-700` | **Small gold/amber labels on white/light surfaces** | **4.9:1** on `#FFF` (WCAG AA Pass) |
-| Page Canvas | `#F8FAFC` | `bg-slate-50` | Default body background | — |
-| Card Surface | `#FFFFFF` | `bg-white` | Cards, forms, modals, nav dock | — |
-| Muted Surface | `#F1F5FA` | — | Nav pill capsule, chips, subtle panels | — |
-| Border | `#CBD5E1` / `#E2E8F0` | `border-slate-200` / `300` | Dividers, card edges, form controls | Clear separation |
-| Body Text (Light) | `#1E293B` | `text-slate-800` | Primary body copy | **14.6:1** on `#FFF` |
-| Secondary Text (Light) | `#475569` | `text-slate-600` | Descriptions, metadata, captions, form hints | **7.0:1** on `#FFF` (replaces `slate-400`) |
-| Muted Text (Dark BG) | `#CBD5E1` | `text-slate-300` | Footer body & hero descriptions on dark navy | **11.4:1** on `#05162E` |
-| Destructive | `#DC2626` | `text-red-600` | Errors / destructive actions | **4.8:1** on `#FFF` |
-| Focus Ring (Light) | `#0D8A9E` | `focus-visible:ring-teal` | 2px solid outline, 2px offset | Visible keyboard focus |
-| Focus Ring (Dark) | `#38BDF8` | — | 2px solid outline on dark sections/footers | Visible keyboard focus |
+| Token | Value | Tailwind Equivalent | Usage |
+|-------|-------|---------------------|-------|
+| `--grid-half` | `4px` | `gap-1`, `py-1` | Micro icon/label coupling only |
+| `--grid-1` | `8px` | `gap-2`, `p-2`, `mt-2` | Adjacent touch spacing & pill inner gaps |
+| `--grid-2` | `16px` | `gap-4`, `p-4`, `mt-4` | Compact KPI tiles, form field spacing, mobile gutters |
+| `--grid-3` | `24px` | `gap-6`, `p-6`, `mt-6` | Standard card padding (mobile) & grid gutters |
+| `--grid-4` | `32px` | `gap-8`, `p-8`, `mt-8` | Standard card padding (desktop) & hero column gaps |
+| `--grid-6` | `48px` | `min-h-[48px]`, `mb-12` | Primary CTA touch height & heading-to-grid rhythm |
+| `--grid-8` | `64px` | `py-16` | Section vertical padding (mobile) |
+| `--grid-10` | `80px` | `min-h-[80px]` | Floating glass header height |
+| `--grid-12` | `96px` | `lg:py-24`, `scroll-mt-24` | Section vertical padding (desktop) & anchor clearance |
+| `--grid-16` | `128px` | `pt-32` | Full-bleed hero top padding (clears floating header) |
+
+- **Radii (8pt multiples):** `rounded-2xl` (`16px`), `rounded-3xl` (`24px`), `rounded-full` (pills).
 
 ---
 
-## 3. Typography Pairing & Scale
+## 3. Formal Modular Type Scale
 
-- **Display & UI Sans:** `Plus Jakarta Sans` (400, 500, 600, 700, 800), fallback `Inter, sans-serif`
-- **Editorial Accent Serif:** `Playfair Display` (600, 700, 800 italic) — hero secondary tagline
-- **Flyer Script Accent:** `Kaushan Script` (400) — featured Umrah & Work Permit showcase headers
-- **Optical & Formatting Rules:**
-  - `h1, h2, h3 { text-wrap: balance; }` — prevents awkward orphan words
-  - `p { text-wrap: pretty; }` — cleaner line rags
-  - Prices, dates, stats, counters use `.tabular-nums` (`font-variant-numeric: tabular-nums`)
-  - Minimum readable UI text size: `10px–11px` for compact badges/taglines, `12px+` for descriptions/labels, `14px–16px` for body text
-
-| Level | Size | Weight | Line Height |
-|-------|------|--------|-------------|
-| Hero `h1` | `clamp(2rem, 4vw, 3.75rem)` | 800–900 | 1.12–1.15 |
-| Section `h2` | `1.875rem – 2.75rem` | 800–900 | 1.15 |
-| Card `h3` | `1.125rem – 1.5rem` | 800 | 1.25 |
-| Body | `0.875rem – 1rem` | 400–500 | 1.6 |
-| Label / Eyebrow | `0.6875rem – 0.75rem` | 700–800 | 1.2 |
+| Class | Size | Font | Weight | Line Height | Tracking |
+|-------|------|------|--------|-------------|----------|
+| `.type-display` | `clamp(2.25rem, 4.6vw, 4rem)` | Plus Jakarta Sans | 800 | `1.08` | `-0.03em` |
+| `.type-display-serif` | `clamp(1.875rem, 3.6vw, 3.25rem)` | Playfair Display Italic | 700 | `1.14` | `-0.015em` |
+| `.type-h2` | `clamp(1.75rem, 3vw, 2.5rem)` | Plus Jakarta Sans | 800 | `1.15` | `-0.025em` |
+| `.type-h3` | `clamp(1.25rem, 1.6vw, 1.5rem)` | Plus Jakarta Sans | 800 | `1.25` | `-0.015em` |
+| `.type-h4` | `1.125rem` (`18px`) | Plus Jakarta Sans | 800 | `1.33` | `-0.01em` |
+| `.type-lead` | `clamp(1rem, 1.15vw, 1.125rem)` | Plus Jakarta Sans | 400 | `1.65` | `0` |
+| `.type-body` | `1rem` (`16px`) | Plus Jakarta Sans | 400 | `1.6` | `0` |
+| `.type-body-sm` | `0.875rem` (`14px`) | Plus Jakarta Sans | 400 | `1.55` | `0` |
+| `.type-eyebrow` | `0.75rem` (`12px`) | Plus Jakarta Sans | 800 | `1.33` | `0.12em` uppercase |
+| `.type-caption` | `0.75rem` (`12px`) | Plus Jakarta Sans | 600 | `1.4` | `0` |
+| `.type-kpi` | `clamp(1.5rem, 2.4vw, 2.25rem)` | Plus Jakarta Sans | 800 | `1.1` | `-0.025em` `tabular-nums` |
 
 ---
 
-## 4. 8px Spacing Scale & Layout Rhythm
+## 4. Full-Bleed Hero & Adaptive Floating Glass Header
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--space-1` | `4px` | Micro icon/badge gaps |
-| `--space-2` | `8px` | Minimum gap between adjacent touch targets |
-| `--space-3` | `12px` | Compact stack gaps, pill padding |
-| `--space-4` | `16px` | Base component padding, form field spacing |
-| `--space-6` | `24px` | Card padding (mobile), grid gutters |
-| `--space-8` | `32px` | Card padding (desktop), column gaps |
-| `--space-12` | `48px` | Subsection spacing |
-| `--space-16` | `64px` | Section vertical padding (mobile `py-16`) |
-| `--space-24` | `96px` | Section vertical padding (desktop `lg:py-24`) |
-
-- **Sticky Header Clearance:** Every anchor-targeted `<section>` uses `scroll-mt-24`.
-- **Container Max Width:** `max-w-[1380px]` for unified header bar; `max-w-7xl` for page sections.
+- **Homepage:** `.hero-fullbleed` (`min-h-[92svh]`, edge-to-edge full-bleed photo at `opacity: 0.34` + directional `.hero-scrim`).
+- **Interior Pages:** `.hero-fullbleed-sub` (`min-h-[68svh]`, edge-to-edge full-bleed photo + `.hero-scrim-center`).
+- **Floating Header (`.glass-header`):** Fixed top bar (`80px`). Over dark full-bleed heroes it renders dark optical glass (`rgba(5,22,46,0.42)`, `blur(20px)`) with crisp white typography; past `scrollY > 32`, `js/ui-enhancements.js` toggles `.is-scrolled` for bright frosted white glass (`rgba(255,255,255,0.84)`, `blur(24px)`) with navy typography.
 
 ---
 
-## 5. UX, Accessibility & Responsiveness Checklist
+## 5. Multi-Depth Layered Glass System
 
-- [x] **Shared CSS Tokens & Stylesheet:** `./css/design-system.css` linked across all pages
-- [x] **Shared UX Behavior Script:** `./js/ui-enhancements.js` handles accessible mobile menu, scroll progress, back-to-top, reduced-motion-safe reveals, delegated card spotlight, modal focus/Escape/backdrop close, marquee pause toggle, and WhatsApp toast feedback
-- [x] **Skip Link & Landmark Structure:** `.skip-link` to `#main-content`, `<main id="main-content">`, unique `<header>` & `<footer>` IDs per page
-- [x] **Active Navigation Semantics:** `aria-label="Primary navigation"` on `<nav>`, `aria-current="page"` on active desktop and mobile links
-- [x] **Keyboard Focus Visibility:** Global `:focus-visible` indicator (`2px solid`, `2px offset`) on light and dark surfaces; never bare `outline-none`
-- [x] **Reduced Motion:** Comprehensive `@media (prefers-reduced-motion: reduce)` disables all infinite/decorative motion and renders scroll reveals immediately
-- [x] **Form Accessibility:** Explicit `<label for="...">` tied to every input/select/textarea ID; clear visible focus rings
-- [x] **Dialog Accessibility:** `role="dialog" aria-modal="true" aria-labelledby="..."` on modals, Escape & backdrop close, body scroll lock, focus return on close, accessible close button (`aria-label`, `>= 40px`)
-- [x] **Pauseable Auto-Motion:** Airline marquee pauses on hover, `:focus-within`, and explicit `#marqueeToggleBtn` Pause/Play button (`aria-pressed`)
-- [x] **Decorative Icon Semantics:** Font Awesome icons beside text marked `aria-hidden="true"`
-- [x] **Touch Targets & Mobile Ergonomics:** Mobile menu button `>= 44x44px`; footer padded (`pb-20 sm:pb-12`) to clear floating WhatsApp button; `admin.html` allows pinch-to-zoom (no `user-scalable=no`)
-- [x] **Responsive Breakpoints Verified:** `375px`, `768px`, `1024px`, `1440px`
-- [x] **WhatsApp Handoff Feedback:** Non-blocking accessible confirmation toast (`role="status" aria-live="polite"`) when opening WhatsApp from forms/calculator
+| Layer | Class | Fill & Filter | Usage |
+|-------|-------|---------------|-------|
+| Dark 1 (Recessed) | `.glass-dark-1` | `rgba(255,255,255,0.06)` + `blur(12px)` | Hero trust tiles, footer branch cards |
+| Dark 2 (Mid) | `.glass-dark-2` | `rgba(10,34,70,0.52)` + `blur(20px) saturate(165%)` | Hero eyebrow pill, Mission card, CEO card, Assessment form |
+| Dark 3 (Floating) | `.glass-dark-3` | `rgba(5,22,46,0.78)` + `blur(28px) saturate(180%)` | Hero trust medallion, floating price shield |
+| Light 1 (Frosted) | `.glass-light-1` | `rgba(255,255,255,0.76)` + `blur(16px) saturate(160%)` | Stats, service cards, branch cards, team cards, visa/permit cards |
+| Light 2 (Elevated) | `.glass-light-2` | `rgba(255,255,255,0.88)` + `blur(24px) saturate(180%)` | Hero HQ showcase, Estimator, Contact form, Modals, 404 focal card |
+| Glass-on-Glass | `.glass-pill` | `rgba(255,255,255,0.62)` + `blur(10px)` | Nested highlight chips inside glass cards |
+
+---
+
+## 6. Ambient Light System
+
+- **Dark Stage (`.ambient-dark-stage`, `.executive-mesh-bg--eu`):** Deep `#05162E` base illuminated by radial cyan-teal, warm gold (or EU crimson), and sapphire blooms plus large blurred `.ambient-orb-teal`, `.ambient-orb-gold`, and `.ambient-orb-sapphire` sources.
+- **Light Stage (`.ambient-light-stage`, `.ambient-light-stage--warm`, `.admin-surface`):** Delicate teal/sky/gold radial washes behind light sections so frosted glass surfaces refract natural atmospheric color without reducing contrast below WCAG AA.
+- **Interactive Specular Spotlight:** `.card-hover-lift` projects a subtle pointer-following radial light (`--mouse-x`, `--mouse-y`) across glass surfaces on hover.
+- **Reduced Motion:** All drifting orbs, Ken Burns zooms, shimmers, and scroll reveals are disabled under `@media (prefers-reduced-motion: reduce)`.

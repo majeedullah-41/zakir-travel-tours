@@ -1164,9 +1164,9 @@
                         : "bg-slate-50 border border-slate-200 opacity-40 grayscale line-through";
 
                 return `
-                <div class="special-deal-showcase-card bg-white rounded-2xl sm:rounded-3xl shadow-flyer border-2 ${
+                <div class="special-deal-showcase-card glass-light-2 card-hover-lift rounded-2xl sm:rounded-3xl border-2 ${
                     deal.isPrimary ? "border-teal/35" : "border-navy/15"
-                } overflow-hidden transition-all duration-500 hover:shadow-2xl" style="animation: zakirDealCardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 0.12}s both;">
+                } overflow-hidden" style="animation: zakirDealCardEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 0.12}s both;">
                     
                     <!-- Deal Top Ribbon Header (Compact on phone, spacious on desktop) -->
                     <div class="bg-gradient-to-r from-slate-50 via-teal-accent/40 to-slate-50 px-3.5 sm:px-8 lg:px-10 py-3 sm:py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
@@ -1469,7 +1469,7 @@
                 );
 
                 return `
-                <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 ${pkg.isFeatured ? "border-teal shadow-flyer pt-8 sm:pt-8" : "border-slate-200/90 shadow-md pt-6"} hover:border-teal hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden h-full">
+                <div class="glass-light-1 card-hover-lift rounded-3xl p-6 border-2 ${pkg.isFeatured ? "border-teal pt-8" : "border-white/90 pt-6"} hover:border-teal flex flex-col justify-between relative overflow-hidden h-full">
                     ${
                         pkg.isFeatured
                             ? `<div class="absolute top-0 right-0 bg-gradient-to-r from-navy to-teal text-white text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-bl-2xl shadow-sm">
@@ -1626,7 +1626,7 @@
                 );
 
                 return `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-teal transition-all duration-300 flex flex-col justify-between gap-4">
+                <div class="glass-light-1 card-hover-lift rounded-3xl p-6 flex flex-col justify-between gap-4">
                     <div>
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex items-center gap-3.5">
@@ -1798,7 +1798,7 @@
                 );
 
                 return `
-                <div class="bg-white rounded-2xl sm:rounded-3xl shadow-flyer border-2 border-teal/35 overflow-hidden transition-all duration-500 hover:shadow-2xl">
+                <div class="glass-light-2 card-hover-lift rounded-2xl sm:rounded-3xl border-2 border-teal/35 overflow-hidden">
                     <!-- Ribbon Header -->
                     <div class="bg-gradient-to-r from-slate-50 via-teal-accent/40 to-slate-50 px-3.5 sm:px-8 lg:px-10 py-3 sm:py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-2 sm:gap-3">

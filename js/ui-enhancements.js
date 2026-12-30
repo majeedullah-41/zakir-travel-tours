@@ -95,6 +95,8 @@
             document.body.appendChild(topBtn);
         }
 
+        const glassHeader = document.querySelector("header.glass-header");
+
         let ticking = false;
         const updateScrollUI = () => {
             const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
@@ -103,6 +105,9 @@
             const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
             bar.style.transform = `scaleX(${progress.toFixed(4)})`;
             topBtn.classList.toggle("is-visible", scrollTop > 480);
+            if (glassHeader) {
+                glassHeader.classList.toggle("is-scrolled", scrollTop > 32);
+            }
             ticking = false;
         };
 
